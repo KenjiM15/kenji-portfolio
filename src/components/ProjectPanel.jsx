@@ -133,6 +133,7 @@ export default function ProjectPanel({ project, from, onClose }) {
       {project.images.length > 0 && (
         <>
           <h3>Screenshots</h3>
+          {project.imageNote && <p>{project.imageNote}</p>}
           <Gallery images={project.images} title={project.title} />
         </>
       )}
