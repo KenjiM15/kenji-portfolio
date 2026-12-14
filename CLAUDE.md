@@ -90,6 +90,9 @@ text (`WordLight.jsx`), page slides over the title screen (`PageSlide.jsx`).
 Signature demo (Stage C): `components/HoldToRun.jsx` in the Spotlight, using the featured
 project's `flow`. A simulation, and the page must keep saying so.
 
+Polish (Stage D): panel grows from and shrinks into its card (`ProjectPanel.jsx`), dimmed
+backdrop, rubber-band screenshot strip (`Gallery.jsx`), ripple on a sent message.
+
 ## Motion upgrade plan (after uijonah research)
 A gold field everywhere · B entrances (mask reveal, word-by-word text, sections slide over hero) ·
 C signature "Hold to run" automation demo · D project polish (card expands into panel, staged

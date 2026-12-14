@@ -7,5 +7,6 @@ export const effects = {
   magnetic: true, // buttons lean towards the mouse
   cursor: true, // gold ring follows the mouse
   holdDemo: true, // "Hold to run" simulation in the Spotlight
+  panelGrow: true, // a project panel grows out of the card you clicked
   particles: true, // gold field behind the whole page
 };

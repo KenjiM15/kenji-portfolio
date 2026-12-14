@@ -537,6 +537,28 @@ button.button {
 }
 
 /* Stop the page behind from scrolling while the panel is open. */
+/* Stage the focus: the page behind dims and blurs while the panel grows. */
+.panel::backdrop {
+  background: rgb(0 0 0 / 0.75);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel::backdrop {
+    animation: dim 0.5s both;
+  }
+
+  .panel.closing::backdrop {
+    animation: dim 0.45s reverse forwards;
+  }
+}
+
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+
 body:has(.panel[open]) {
   overflow: hidden;
 }
@@ -596,9 +618,32 @@ body:has(.panel[open]) {
 }
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+
+.gallery:active {
+  cursor: grabbing;
+}
+
+.gallery-track {
+  display: flex;
+  align-items: flex-start;
   gap: 1rem;
+  width: max-content;
+  min-width: 100%;
+  padding-bottom: 0.75rem;
+}
+
+.gallery a {
+  flex: none;
+}
+
+.gallery img {
+  max-width: 80vw;
+  max-height: min(24rem, 60svh);
+  border-radius: 0.75rem;
 }
 
 /* ---------- Cursor ring (switched on by effects/Cursor.jsx) ---------- */
@@ -666,6 +711,22 @@ body:has(.panel[open]) {
 .contact-form .honeypot {
   position: absolute;
   left: -9999px;
+}
+
+/* One gold ripple when the message has gone. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact-form .button.sent {
+    animation: sent 0.8s ease-out;
+  }
+}
+
+@keyframes sent {
+  from {
+    box-shadow: 0 0 0 0 rgb(255 197 61 / 0.7);
+  }
+  to {
+    box-shadow: 0 0 0 1.5rem rgb(255 197 61 / 0);
+  }
 }
 
 .button:disabled {

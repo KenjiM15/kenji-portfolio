@@ -14,7 +14,7 @@ export default function ProjectCard({ project, onOpen }) {
         <button
           type="button"
           className="row-button"
-          onClick={() => onOpen(project)}
+          onClick={(event) => onOpen(project, event.currentTarget.closest("article"))}
           aria-label={`View ${project.title}`}
         >
           View project

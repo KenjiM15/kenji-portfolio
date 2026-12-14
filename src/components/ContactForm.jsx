@@ -24,7 +24,11 @@ export default function ContactForm({ formId }) {
   };
 
   return (
-    <form className="contact-form" onSubmit={send}>
+    <form
+      className="contact-form"
+      onSubmit={send}
+      onInput={() => status === "sent" && setStatus("ready")} // typing again resets the button
+    >
       <label>
         Your name
         <input name="name" autoComplete="name" required />
@@ -41,8 +45,12 @@ export default function ContactForm({ formId }) {
       {/* Honeypot: people never see it, spam bots fill it in, Formspree drops those. */}
       <input name="_gotcha" className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" />
 
-      <button type="submit" className="button" disabled={!ready || status === "sending"}>
-        {status === "sending" ? "Sending..." : "Send message"}
+      <button
+        type="submit"
+        className={status === "sent" ? "button sent" : "button"}
+        disabled={!ready || status === "sending"}
+      >
+        {status === "sending" ? "Sending..." : status === "sent" ? "Sent ✓" : "Send message"}
       </button>
 
       <p role="status">

@@ -1,21 +1,85 @@
 import { useEffect, useRef } from "react";
+import { calmMotionOk, gsap } from "../effects/gsapSetup";
+import { effects } from "../effects/settings";
 import FlowDiagram from "./FlowDiagram";
+import Gallery from "./Gallery";
 import MiniDemo from "./MiniDemo";
 
-// The full-screen detail view for ONE project.
-export default function ProjectPanel({ project, onClose }) {
+// The shape of the card you clicked, written as "how much to cut off each side" of the screen.
+const cardShape = (card) => {
+  const box = card.getBoundingClientRect();
+  const clamp = (value) => Math.max(0, value);
+  const top = clamp(box.top);
+  const right = clamp(window.innerWidth - box.right);
+  const bottom = clamp(window.innerHeight - box.bottom);
+  const left = clamp(box.left);
+  return `inset(${top}px ${right}px ${bottom}px ${left}px round 32px)`;
+};
+const FULL_SCREEN = "inset(0px 0px 0px 0px round 0px)";
+
+const shouldAnimate = () => effects.panelGrow && window.matchMedia(calmMotionOk).matches;
+
+// The full-screen detail view for ONE project. "from" is the card it grows out of.
+export default function ProjectPanel({ project, from, onClose }) {
   const dialog = useRef(null);
+  const closing = useRef(false);
 
   // showModal() opens it on top of the page and keeps keyboard focus inside.
   useEffect(() => {
-    if (!dialog.current.open) dialog.current.showModal();
-  }, []);
+    const panel = dialog.current;
+    if (!panel.open) panel.showModal();
+    if (!shouldAnimate()) return;
+
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        panel,
+        { clipPath: cardShape(from) },
+        { clipPath: FULL_SCREEN, duration: 0.6, ease: "power3.inOut", clearProps: "clipPath" },
+      );
+      // The contents arrive one after another, once there is room for them.
+      gsap.from(panel.querySelectorAll(":scope > :not(.panel-bar)"), {
+        y: 32,
+        autoAlpha: 0,
+        duration: 0.6,
+        delay: 0.3,
+        stagger: 0.06,
+        ease: "expo.out",
+      });
+    });
+    return () => context.revert();
+  }, [from]);
+
+  // Shrink back into the card, then really close.
+  const close = (event) => {
+    event.preventDefault();
+    const panel = dialog.current;
+    if (!shouldAnimate()) return panel.close();
+    if (closing.current) return;
+    closing.current = true;
+    panel.classList.add("closing"); // fades the dimmed background (see index.css)
+    gsap.fromTo(
+      panel,
+      { clipPath: FULL_SCREEN },
+      {
+        clipPath: cardShape(from),
+        opacity: 0,
+        duration: 0.45,
+        ease: "power3.inOut",
+        onComplete: () => panel.close(),
+      },
+    );
+  };
 
   return (
-    // onClose also fires when the visitor presses Esc.
-    <dialog ref={dialog} className="panel" onClose={onClose} aria-labelledby="panel-title">
-      {/* method="dialog" means: submitting this form closes the dialog */}
-      <form method="dialog" className="panel-bar">
+    // onCancel is the Esc key. onClose runs after the dialog has closed.
+    <dialog
+      ref={dialog}
+      className="panel"
+      onCancel={close}
+      onClose={onClose}
+      aria-labelledby="panel-title"
+    >
+      <form className="panel-bar" onSubmit={close}>
         <button className="button">Close</button>
       </form>
 
@@ -69,13 +133,7 @@ export default function ProjectPanel({ project, onClose }) {
       {project.images.length > 0 && (
         <>
           <h3>Screenshots</h3>
-          <div className="gallery">
-            {project.images.map((src, index) => (
-              <a key={src} href={src} target="_blank" rel="noreferrer">
-                <img src={src} alt={`${project.title}, screenshot ${index + 1}`} loading="lazy" />
-              </a>
-            ))}
-          </div>
+          <Gallery images={project.images} title={project.title} />
         </>
       )}
     </dialog>

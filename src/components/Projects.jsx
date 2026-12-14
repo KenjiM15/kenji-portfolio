@@ -8,7 +8,8 @@ import ProjectPanel from "./ProjectPanel";
 
 export default function Projects({ items }) {
   const [filter, setFilter] = useState("All");
-  const [open, setOpen] = useState(null); // the project in the panel, or null
+  const [open, setOpen] = useState(null); // { project, from: its card }, or null
+  const openPanel = (project, from) => setOpen({ project, from });
 
   const featured = items.filter((project) => project.featured);
 
@@ -43,7 +44,7 @@ export default function Projects({ items }) {
                 {project.category}, {project.year}
               </p>
               <p>{project.highlights[0]}</p>
-              <button type="button" className="button dark" onClick={() => setOpen(project)}>
+              <button type="button" className="button dark" onClick={(event) => openPanel(project, event.currentTarget.closest("article"))}>
                 View project
               </button>
             </div>
@@ -72,11 +73,13 @@ export default function Projects({ items }) {
           ))}
         </div>
         {visible.map((project) => (
-          <ProjectCard key={project.id} project={project} onOpen={setOpen} />
+          <ProjectCard key={project.id} project={project} onOpen={openPanel} />
         ))}
       </section>
 
-      {open && <ProjectPanel project={open} onClose={() => setOpen(null)} />}
+      {open && (
+        <ProjectPanel project={open.project} from={open.from} onClose={() => setOpen(null)} />
+      )}
     </div>
   );
 }
