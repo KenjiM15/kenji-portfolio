@@ -87,6 +87,9 @@ Phones get fewer specks; under 40 fps it halves the specks and resolution.
 Entrances (Stage B): mask reveal on name and headings (`ScrollReveal.jsx`), word-by-word About
 text (`WordLight.jsx`), page slides over the title screen (`PageSlide.jsx`).
 
+Signature demo (Stage C): `components/HoldToRun.jsx` in the Spotlight, using the featured
+project's `flow`. A simulation, and the page must keep saying so.
+
 ## Motion upgrade plan (after uijonah research)
 A gold field everywhere · B entrances (mask reveal, word-by-word text, sections slide over hero) ·
 C signature "Hold to run" automation demo · D project polish (card expands into panel, staged

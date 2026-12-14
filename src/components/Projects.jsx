@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { ScrollTrigger } from "../effects/gsapSetup";
+import { effects } from "../effects/settings";
 import FlowDiagram from "./FlowDiagram";
+import HoldToRun from "./HoldToRun";
 import ProjectCard from "./ProjectCard";
 import ProjectPanel from "./ProjectPanel";
 
@@ -45,7 +47,11 @@ export default function Projects({ items }) {
                 View project
               </button>
             </div>
-            <FlowDiagram steps={project.flow} />
+            {effects.holdDemo ? (
+              <HoldToRun steps={project.flow} />
+            ) : (
+              <FlowDiagram steps={project.flow} />
+            )}
           </article>
         ))}
       </section>

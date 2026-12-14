@@ -318,6 +318,139 @@ main.slides::before {
   background: var(--black);
 }
 
+/* ---------- Hold to run (components/HoldToRun.jsx) ---------- */
+.run {
+  display: flex;
+  flex-wrap: wrap; /* the button moves above the steps when space is tight */
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.run-control {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.run-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 9rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--gold);
+  font-weight: 600;
+  touch-action: none; /* holding with a finger must not scroll the page */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: scale 0.15s;
+}
+
+.run-button:active {
+  scale: 0.95;
+}
+
+.run-button:focus-visible {
+  outline-color: var(--black);
+}
+
+.run-button svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg; /* start the ring at the top */
+}
+
+.run-button circle {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+}
+
+.run-auto {
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--black);
+  text-decoration: underline;
+}
+
+.run-status {
+  flex-basis: 100%;
+  min-height: 3.1em; /* room for two lines, so nothing jumps */
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Steps wait faded, then turn solid as the pulse reaches them. */
+.spotlight .run .flow li {
+  margin-top: 1.5rem;
+  background: rgb(0 0 0 / 0.1);
+  color: var(--black);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.spotlight .run .flow li:first-child {
+  margin-top: 0;
+}
+
+.spotlight .run .flow li.lit {
+  background: var(--black);
+  color: var(--gold);
+}
+
+.spotlight .run .flow li + li::before {
+  height: 1.5rem;
+  background: rgb(0 0 0 / 0.2);
+}
+
+.run .flow li + li::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 1.5rem;
+  width: 3px;
+  height: 1.5rem;
+  background: var(--black);
+  transform: scaleY(var(--wire));
+  transform-origin: top;
+}
+
+/* The travelling dot. */
+.run .pulse {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + (1 - var(--wire)) * 1.5rem - 6px);
+  left: calc(1.5rem - 4.5px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 3px var(--black);
+}
+
+/* Confirmation: one ripple from the button when the run finishes. */
+@media (prefers-reduced-motion: no-preference) {
+  .run.done .run-button {
+    animation: confirm 0.7s ease-out;
+  }
+}
+
+@keyframes confirm {
+  from {
+    box-shadow: 0 0 0 0 rgb(0 0 0 / 0.5);
+  }
+  to {
+    box-shadow: 0 0 0 2rem rgb(0 0 0 / 0);
+  }
+}
+
 /* ---------- Filters and project rows ---------- */
 button {
   font: inherit;

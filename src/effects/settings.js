@@ -6,5 +6,6 @@ export const effects = {
   timeline: true, // gold line fills as you scroll
   magnetic: true, // buttons lean towards the mouse
   cursor: true, // gold ring follows the mouse
+  holdDemo: true, // "Hold to run" simulation in the Spotlight
   particles: true, // gold field behind the whole page
 };
