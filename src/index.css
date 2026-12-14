@@ -476,7 +476,8 @@ button.button {
 
 .chip,
 .row-button {
-  padding: 0.5rem 1.1rem;
+  min-height: 2.75rem; /* about 44px: a comfortable size for a thumb */
+  padding: 0.6rem 1.35rem;
   border: 0;
   border-radius: var(--round);
   background: var(--surface);
@@ -738,8 +739,95 @@ body:has(.panel[open]) {
   margin: 0;
 }
 
+/* ---------- Press feedback: every button answers the moment it is pressed ---------- */
+.button:active,
+.chip:active,
+.row-button:active,
+.run-auto:active,
+.mini-nav a:active {
+  scale: 0.95 !important; /* !important: GSAP writes its own inline "scale" */
+}
+
+/* ---------- Small menu (components/MiniNav.jsx) ---------- */
+.mini-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem var(--edge);
+  background: var(--black);
+  translate: 0 -100%; /* parked just off screen */
+  visibility: hidden; /* and skipped by the Tab key while hidden */
+}
+
+.mini-nav.shown {
+  translate: 0 0;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mini-nav {
+    transition:
+      translate 0.3s,
+      visibility 0.3s;
+  }
+}
+
+.mini-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: var(--round);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mini-nav a:hover {
+  background: var(--surface);
+  color: var(--gold);
+}
+
+.mini-nav .mini-name {
+  margin-right: auto; /* pushes the other links to the far side */
+  padding-left: 0;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.mini-nav .mini-name:hover {
+  background: none;
+}
+
+/* Jumping to a section must not leave its heading under the menu. */
+html {
+  scroll-padding-top: 4rem;
+}
+
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 760px) {
+  /* The menu moves to the bottom, where thumbs reach. */
+  .mini-nav {
+    top: auto;
+    bottom: 0;
+    translate: 0 100%;
+  }
+
+  html {
+    scroll-padding: 0 0 4rem;
+  }
+
+  .contact {
+    padding-bottom: calc(var(--section-gap) + 4rem);
+  }
+
   .hero-media {
     background-image: linear-gradient(to bottom, var(--gold) 20%, var(--black) 76%);
   }

@@ -35,7 +35,7 @@ React + Vite · GSAP + ScrollTrigger · three.js (hero only, lazy, with static f
 ## Data-driven design
 - Adding a project = one object in `projects.js` + images. No layout edits.
 - Project fields: id, title, tagline, year, category, tools[], problem, result, images[], flow[], demo, featured.
-- `featured` → spotlight; all projects → filterable grid. Filter tags come from `category`/`tools`.
+- `featured` → spotlight; all projects → filterable list. Filter tags come from `category` only.
 - `FlowDiagram` renders any project's `flow` list of steps.
 
 ## Decided with Kenji in Claude Code
@@ -92,6 +92,9 @@ project's `flow`. A simulation, and the page must keep saying so.
 
 Polish (Stage D): panel grows from and shrinks into its card (`ProjectPanel.jsx`), dimmed
 backdrop, rubber-band screenshot strip (`Gallery.jsx`), ripple on a sent message.
+
+Ease of use (Stage E): category-only filters, targets at least 44px, `MiniNav.jsx` (top on
+desktop, bottom on phones), press feedback on buttons.
 
 ## Motion upgrade plan (after uijonah research)
 A gold field everywhere · B entrances (mask reveal, word-by-word text, sections slide over hero) ·

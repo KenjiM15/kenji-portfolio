@@ -1,6 +1,7 @@
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Hero from "./components/Hero";
+import MiniNav from "./components/MiniNav";
 import Projects from "./components/Projects";
 import Timeline from "./components/Timeline";
 import { profile } from "./data/profile";
@@ -20,6 +21,7 @@ export default function App() {
   return (
     <>
       {effects.particles && <GoldField />}
+      {effects.miniNav && <MiniNav name={profile.name} />}
       <Hero profile={profile} />
       <main>
         <About profile={profile} />

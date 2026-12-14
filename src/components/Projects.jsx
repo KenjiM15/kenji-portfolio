@@ -13,17 +13,12 @@ export default function Projects({ items }) {
 
   const featured = items.filter((project) => project.featured);
 
-  // Filter buttons build themselves: every category, plus tools used in 3 or more projects.
-  const categories = [...new Set(items.map((project) => project.category))];
-  const tools = items.flatMap((project) => project.tools);
-  const commonTools = [...new Set(tools)].filter(
-    (tool) => tools.filter((t) => t === tool).length >= 3,
-  );
-  const tags = ["All", ...categories, ...commonTools];
+  // Filter buttons build themselves: "All" plus every category. Few choices, quick to pick.
+  const tags = ["All", ...new Set(items.map((project) => project.category))];
 
   const visible = items.filter(
     (project) =>
-      filter === "All" || project.category === filter || project.tools.includes(filter),
+      filter === "All" || project.category === filter,
   );
 
   // Filtering changes the page height, so scroll animations must re-measure.

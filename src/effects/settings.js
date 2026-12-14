@@ -8,5 +8,6 @@ export const effects = {
   cursor: true, // gold ring follows the mouse
   holdDemo: true, // "Hold to run" simulation in the Spotlight
   panelGrow: true, // a project panel grows out of the card you clicked
+  miniNav: true, // small menu that stays on screen after the title
   particles: true, // gold field behind the whole page
 };
