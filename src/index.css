@@ -120,37 +120,29 @@ section,
   position: absolute;
   inset: 0;
   z-index: -1; /* below the gold field */
-  isolation: isolate; /* keeps the blend inside the photo */
+  background: linear-gradient(to bottom, var(--gold) 30%, var(--black) 92%);
 }
 
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: grayscale(1) contrast(1.1);
-}
-
-/* Flat gold multiplied over the grey photo. */
-.hero-media::before {
-  content: "";
+.hero-figure {
   position: absolute;
   inset: 0;
-  z-index: 1; /* above the photo */
-  background: var(--gold);
-  mix-blend-mode: multiply;
+  z-index: 1; /* above the gold field, so specks drift behind you */
+  overflow: hidden;
+  pointer-events: none;
 }
 
-/* A dark fade at the bottom so the text stays readable. */
-.hero-media::after {
-  content: "";
+.hero-figure img {
   position: absolute;
-  inset: 0;
-  z-index: 2; /* above the gold */
-  background: linear-gradient(to top, var(--black) 8%, rgb(0 0 0 / 0.75) 32%, transparent 68%);
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  height: 94%;
+  width: auto;
+  max-width: none;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 96%); /* melts into the black */
 }
 
-/* Layers, bottom to top: page background, photo (-1), gold field (0), content (1). */
+/* Layers, bottom to top: page background, backdrop (-1), gold field (0), you and content (1). */
 .gold-field {
   position: fixed;
   inset: 0;
@@ -530,6 +522,16 @@ body:has(.panel[open]) {
 
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 760px) {
+  .hero-media {
+    background: linear-gradient(to bottom, var(--gold) 20%, var(--black) 76%);
+  }
+
+  .hero-figure img {
+    bottom: auto;
+    top: 5%;
+    height: 70%;
+  }
+
   .project-row {
     grid-template-columns: 1fr;
     justify-items: start;

@@ -3,13 +3,13 @@
 export default function Hero({ profile }) {
   return (
     <header className="hero">
-      <div className="hero-media">
-        {/* Until there is a real photo, the silhouette placeholder is shown. */}
-        <img
-          src={profile.photo || "/photo-placeholder.svg"}
-          alt={profile.photo ? `Portrait of ${profile.name}` : "Placeholder for your photo"}
-        />
-      </div>
+      {/* Three layers: gold backdrop, then the gold specks, then you. */}
+      <div className="hero-media" />
+      {profile.photo && (
+        <div className="hero-figure">
+          <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
+        </div>
+      )}
       <h1>{profile.name}</h1>
       <div className="hero-side">
         <p className="headline">{profile.headline}</p>

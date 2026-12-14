@@ -5,10 +5,6 @@ import * as THREE from "three";
 const COUNT_DESKTOP = 900; // specks on computers
 const COUNT_PHONE = 350; // specks on touch screens
 const MOUSE_REACH = 180; // pixels around the mouse where specks gather
-// Where the face sits in the title photo, in the photo's own pixels (1600 x 1000).
-// Kept clear of specks. Adjust these once your real photo is in.
-const PHOTO = { width: 1600, height: 1000 };
-const FACE = { x: 800, y: 370, rx: 190, ry: 240 };
 const GOLD = new THREE.Color("#ffc53d");
 
 // A soft round dot, drawn once and used for every speck.
@@ -80,17 +76,9 @@ export default function GoldParticles() {
 
     let width = 0;
     let height = 0;
-    const face = { x: 0, y: 0, rx: 0, ry: 0 }; // the face, in screen pixels
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      // The photo is scaled to cover the screen (CSS object-fit: cover), centred
-      // across and pinned to the top, so the face moves and grows with it.
-      const scale = Math.max(width / PHOTO.width, height / PHOTO.height);
-      face.x = (width - PHOTO.width * scale) / 2 + FACE.x * scale;
-      face.y = FACE.y * scale;
-      face.rx = FACE.rx * scale;
-      face.ry = FACE.ry * scale;
       renderer.setSize(width, height);
       camera.aspect = width / height;
       // At this distance, 1 unit in the scene equals 1 pixel on screen.
@@ -152,17 +140,6 @@ export default function GoldParticles() {
         speck.pushY += (targetY - speck.pushY) * 0.06;
         x += speck.pushX;
         y += speck.pushY;
-
-        // Keep your face clear while the title screen is in view.
-        const faceX = face.x;
-        const faceY = face.y - scroll;
-        const fx = (x - faceX) / face.rx;
-        const fy = (y - faceY) / face.ry;
-        const inside = Math.hypot(fx, fy);
-        if (inside < 1 && inside > 0) {
-          x = faceX + (fx / inside) * face.rx;
-          y = faceY + (fy / inside) * face.ry;
-        }
 
         // three.js counts from the centre, with y pointing up. Correct for depth so each
         // speck lands exactly where we placed it.

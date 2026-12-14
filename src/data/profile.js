@@ -10,7 +10,8 @@ export const profile = {
     "I use AI tools such as Claude, ChatGPT and Cursor for coding, research and documentation, and I check their output for accuracy.",
     "TODO: who you were, and what changed, in your own words.",
   ],
-  photo: null, // put your picture at public/photo.jpg, then write "/photo.jpg" here
+  // Cut-out with the gold tint already applied. The original stays in private/.
+  photo: "/photo.webp",
   // The last part of your form's address: https://formspree.io/f/THIS_PART
   formspreeId: "mzegrkvp",
   links: {

@@ -66,9 +66,10 @@ Bricolage Grotesque (headings) + Instrument Sans (body), pill-shaped buttons and
 Spotlight on a solid gold block. Values live in `src/styles/tokens.css`. No gradients, glows
 or identical card grids.
 
-Title screen (Stage 4, Kenji's reference): full-screen photo with flat gold multiplied over it, a
-dark fade at the bottom (the one allowed gradient), name bottom-left, headline and buttons
-bottom-right. The photo lives here, not in About. Placeholder: `public/photo-placeholder.svg`.
+Title screen (Stage 4, Kenji's reference): Kenji's cut-out photo (`public/photo.webp`, background
+removed, gold tint baked in) on a gold backdrop fading to black (the one allowed gradient); gold
+specks pass behind him; name bottom-left, headline and buttons bottom-right. The photo lives here,
+not in About. The untouched original is in `private/`.
 
 ## Content source
 Kenji's resumes (not in the repo) are the source for facts; newer than handoff.md where they differ.
@@ -80,7 +81,7 @@ supplies them.
 Each is a component in `src/effects/`, switched on or off in `src/effects/settings.js`.
 All are off under `prefers-reduced-motion`.
 Gold field (Stage A of the motion upgrade): one fixed canvas behind the whole page
-(`GoldField.jsx` decides, `GoldParticles.jsx` draws). Layers: photo -1, field 0, content 1.
+(`GoldField.jsx` decides, `GoldParticles.jsx` draws). Layers: backdrop -1, field 0, photo and content 1.
 Phones get fewer specks; under 40 fps it halves the specks and resolution.
 
 ## Motion upgrade plan (after uijonah research)
