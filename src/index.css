@@ -297,6 +297,144 @@ section,
   background: var(--black);
 }
 
+/* ---------- Filters and project rows ---------- */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button.button {
+  border: 0;
+}
+
+.button.dark {
+  margin-top: 1rem;
+  background: var(--black);
+  color: var(--gold);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+}
+
+.chip,
+.row-button {
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: var(--round);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.chip:hover,
+.row-button:hover,
+.chip[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 1fr 12rem auto;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  margin-bottom: 2.75rem;
+}
+
+.project-row h3 {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+}
+
+.project-row p {
+  margin: 0;
+}
+
+.project-row .meta {
+  color: var(--muted);
+}
+
+/* ---------- Full-screen project panel ---------- */
+.panel {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 max(1.25rem, 6vw, calc((100% - 72rem) / 2)) 4rem;
+  border: 0;
+  background: var(--black);
+  color: var(--text);
+}
+
+/* Stop the page behind from scrolling while the panel is open. */
+body:has(.panel[open]) {
+  overflow: hidden;
+}
+
+.panel-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 0;
+  background: var(--black);
+}
+
+.panel h2 {
+  margin-bottom: 1rem;
+}
+
+.panel h3 {
+  margin-top: 2.5rem;
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+
+.panel .lead {
+  font-size: 1.35rem;
+}
+
+.panel-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0 4rem;
+}
+
+.demo .button {
+  margin-bottom: 0.75rem;
+}
+
+.flow li.active {
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel .flow li {
+    animation: rise 0.5s both;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
 /* ---------- Cursor ring (switched on by effects/Cursor.jsx) ---------- */
 .cursor {
   display: none;
@@ -319,6 +457,11 @@ section,
 
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 760px) {
+  .project-row {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
   .hero,
   .about,
   .project {

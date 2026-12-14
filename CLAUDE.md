@@ -70,6 +70,12 @@ Title screen (Stage 4, Kenji's reference): full-screen photo with flat gold mult
 dark fade at the bottom (the one allowed gradient), name bottom-left, headline and buttons
 bottom-right. The photo lives here, not in About. Placeholder: `public/photo-placeholder.svg`.
 
+## Content source
+Kenji's resumes (not in the repo) are the source for facts; newer than handoff.md where they differ.
+Contact email on the site: the one in `profile.js`. Never publish phone, address, birth date or other
+personal data. Personal files go in `private/` (gitignored). `problem`/`result` stay TODO until Kenji
+supplies them.
+
 ## Effects
 Each is a component in `src/effects/`, switched on or off in `src/effects/settings.js`.
 All are off under `prefers-reduced-motion`.

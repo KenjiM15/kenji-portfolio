@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Personal files (resumes, handoff notes). Never pushed to GitHub.
+private/

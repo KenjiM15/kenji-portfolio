@@ -18,7 +18,7 @@ export default function ScrollReveal() {
 
       // Everything else: each piece plays when it scrolls into view.
       gsap.utils
-        .toArray("main h2, .story p, .timeline li, .project, .contact h2")
+        .toArray("main h2, .story p, .timeline li, .spotlight .project, .contact h2")
         .forEach((element) => {
           gsap.from(element, {
             y: 40,

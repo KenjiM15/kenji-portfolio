@@ -5,4 +5,4 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export const calmMotionOk = "(prefers-reduced-motion: no-preference)";
-export { gsap };
+export { gsap, ScrollTrigger };
