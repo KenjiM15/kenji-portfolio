@@ -9,17 +9,16 @@ export default function Contact({ links, formId }) {
         <h2>Contact</h2>
         {/* Object.entries turns { email: "...", github: "..." } into a list we can map over. */}
         <ul className="button-row">
-          {Object.entries(links).map(([label, value]) => (
-            <li key={label}>
-              {value.startsWith("TODO") ? (
-                <span className="button quiet">{value}</span>
-              ) : (
+          {Object.entries(links)
+            // A link still marked TODO stays hidden until you fill it in (data/profile.js).
+            .filter(([, value]) => !value.startsWith("TODO"))
+            .map(([label, value]) => (
+              <li key={label}>
                 <a className="button" href={label === "email" ? `mailto:${value}` : value}>
                   {names[label]}
                 </a>
-              )}
-            </li>
-          ))}
+              </li>
+            ))}
         </ul>
       </div>
       <ContactForm formId={formId} />
