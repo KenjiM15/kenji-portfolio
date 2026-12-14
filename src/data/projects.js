@@ -51,7 +51,7 @@ export const projects = [
     id: "lead-research",
     independent: true,
     title: "AI-Powered Lead Research & Automated Scheduling System",
-    tagline: "From form submission to scheduled meeting",
+    tagline: "From form submission to scheduled meeting. Made to practise Make.com and the AI chat in Make.",
     year: 2025,
     category: "Automation",
     tools: ["Make.com", "Tally", "Browse AI", "Make AI Agent", "Google Sheets", "Google Calendar", "Gmail", "Webhooks"],
