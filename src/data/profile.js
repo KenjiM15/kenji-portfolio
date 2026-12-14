@@ -11,6 +11,8 @@ export const profile = {
     "TODO: who you were, and what changed, in your own words.",
   ],
   photo: null, // put your picture at public/photo.jpg, then write "/photo.jpg" here
+  // The last part of your form's address: https://formspree.io/f/THIS_PART
+  formspreeId: "TODO",
   links: {
     email: "keaneandre.manlapao@gmail.com",
     linkedin: "TODO: LinkedIn URL",

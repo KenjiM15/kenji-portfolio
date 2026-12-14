@@ -1,9 +1,11 @@
 // One object per project. To add a project, add an object. No layout edits needed.
+// independent: true gives a "View project" button; others show their details in the list.
 // flow: the steps in order. demo: true adds the click-through walkthrough.
 // images: paths such as "/projects/wtg-1.png" (blur private data first).
 export const projects = [
   {
     id: "wtg-booking",
+    independent: true,
     title: "WTG Bacolod Booking Automation",
     tagline: "Booking management for a condo rental business",
     year: 2026,
@@ -24,6 +26,7 @@ export const projects = [
   },
   {
     id: "lead-research",
+    independent: true,
     title: "AI-Powered Lead Research & Automated Scheduling System",
     tagline: "From form submission to scheduled meeting",
     year: 2025,
@@ -43,6 +46,7 @@ export const projects = [
   },
   {
     id: "gmail-telegram-alerts",
+    independent: true,
     title: "Automated Gmail-to-Telegram Alert System",
     tagline: "Alarm emails forwarded to a Telegram group",
     year: 2026,
@@ -62,6 +66,7 @@ export const projects = [
   },
   {
     id: "prom-qr",
+    independent: true,
     title: "Prom Photo and Video QR Upload Page",
     tagline: "Students upload from their phones by scanning a QR code",
     year: 2026,
@@ -81,6 +86,7 @@ export const projects = [
   },
   {
     id: "gardenia-inventory",
+    independent: true,
     title: "Gardenia Delivery Daily Inventory System",
     tagline: "Daily store stock, recorded on a phone",
     status: "Prototype, proposal pending",

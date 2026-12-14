@@ -9,14 +9,26 @@ export default function ProjectCard({ project, onOpen }) {
       <p className="meta">
         {project.category}, {project.year}
       </p>
-      <button
-        type="button"
-        className="row-button"
-        onClick={() => onOpen(project)}
-        aria-label={`View ${project.title}`}
-      >
-        View project
-      </button>
+      {/* Independent projects open the panel. The rest show their details right here. */}
+      {project.independent ? (
+        <button
+          type="button"
+          className="row-button"
+          onClick={() => onOpen(project)}
+          aria-label={`View ${project.title}`}
+        >
+          View project
+        </button>
+      ) : (
+        <div className="row-details">
+          <ul>
+            {project.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          {project.tools.length > 0 && <p>Tools: {project.tools.join(", ")}</p>}
+        </div>
+      )}
     </article>
   );
 }

@@ -357,6 +357,18 @@ button.button {
   color: var(--muted);
 }
 
+/* Details sit on their own line, under the title. */
+.row-details {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.row-details ul {
+  max-width: 70ch;
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+}
+
 /* ---------- Full-screen project panel ---------- */
 .panel {
   width: 100%;
@@ -452,7 +464,63 @@ body:has(.panel[open]) {
 
 /* ---------- Contact ---------- */
 .contact {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 2rem 3rem;
+  align-items: start;
   padding-bottom: var(--section-gap);
+}
+
+.contact .button-row {
+  margin-top: 0;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--surface);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--gold);
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form .honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contact-form p {
+  margin: 0;
 }
 
 /* ---------- Phones and small tablets ---------- */
@@ -462,6 +530,7 @@ body:has(.panel[open]) {
     justify-items: start;
   }
 
+  .contact,
   .hero,
   .about,
   .project {

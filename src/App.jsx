@@ -22,7 +22,7 @@ export default function App() {
         <Timeline items={timeline} />
         <Projects items={projects} />
       </main>
-      <Contact links={profile.links} />
+      <Contact links={profile.links} formId={profile.formspreeId} />
 
       {effects.reveals && <ScrollReveal />}
       {effects.timeline && <TimelineLine />}

@@ -79,3 +79,7 @@ supplies them.
 ## Effects
 Each is a component in `src/effects/`, switched on or off in `src/effects/settings.js`.
 All are off under `prefers-reduced-motion`.
+
+## Project list rule
+Only `independent: true` projects get "View project" (panel). Academic and internship projects
+show their highlights and tools inline in the list.
