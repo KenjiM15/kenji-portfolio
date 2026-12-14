@@ -149,9 +149,16 @@ section,
   background: linear-gradient(to top, var(--black) 8%, rgb(0 0 0 / 0.75) 32%, transparent 68%);
 }
 
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .hero h1,
 .hero-side {
-  position: relative; /* sits above the photo */
+  position: relative; /* sits above the photo and particles */
 }
 
 .hero h1 {
