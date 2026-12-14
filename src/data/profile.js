@@ -12,7 +12,7 @@ export const profile = {
   ],
   photo: null, // put your picture at public/photo.jpg, then write "/photo.jpg" here
   // The last part of your form's address: https://formspree.io/f/THIS_PART
-  formspreeId: "TODO",
+  formspreeId: "mzegrkvp",
   links: {
     email: "keaneandre.manlapao@gmail.com",
     linkedin: "TODO: LinkedIn URL",
