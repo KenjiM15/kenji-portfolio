@@ -2,7 +2,7 @@ import ContactForm from "./ContactForm";
 
 const names = { email: "Email me", linkedin: "LinkedIn", github: "GitHub" };
 
-export default function Contact({ links, formId }) {
+export default function Contact({ links, resume, formId }) {
   return (
     <footer id="contact" className="contact">
       <div>
@@ -19,6 +19,14 @@ export default function Contact({ links, formId }) {
                 </a>
               </li>
             ))}
+          {resume && (
+            <li>
+              {/* download="..." saves the file under this name instead of opening it. */}
+              <a className="button quiet" href={resume} download="Keane-Andre-Manlapao-Resume.pdf">
+                Download resume
+              </a>
+            </li>
+          )}
         </ul>
       </div>
       <ContactForm formId={formId} />

@@ -28,7 +28,7 @@ export default function App() {
         <Timeline items={timeline} />
         <Projects items={projects} />
       </main>
-      <Contact links={profile.links} formId={profile.formspreeId} />
+      <Contact links={profile.links} resume={profile.resume} formId={profile.formspreeId} />
 
       {effects.reveals && <ScrollReveal />}
       {effects.words && <WordLight />}

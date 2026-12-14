@@ -4,7 +4,8 @@ export const profile = {
   name: "Kenji",
   fullName: "Keane Andre C. Manlapao",
   headline: "I build automations with Make.com and Google Apps Script",
-  location: "Bacolod, Philippines",
+  location: "Silay City, Philippines",
+  resume: "/resume.pdf", // public copy: no phone number or street address
   story: [
     "I'm a Computer Science graduate with hands-on experience in workflow automation, database management and testing, from academic, internship and independent projects.",
     "I use AI tools such as Claude, ChatGPT and Cursor for coding, research and documentation, and I check their output for accuracy.",

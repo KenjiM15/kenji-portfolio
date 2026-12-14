@@ -3,7 +3,7 @@
 Full background and decisions: `handoff.md`. Read it when you need detail.
 
 ## Who and why
-Portfolio for Kenji: CS graduate, Bacolod, Philippines. Builds AI automation (mainly Make.com).
+Portfolio for Kenji: CS graduate, Silay City, Philippines (online location; he uses Tondo, Manila only when applying there). Builds AI automation (mainly Make.com).
 For job applications and freelance clients. Audience: recruiters, tech leads, automation clients.
 Theme: black and gold with "AI-style flair". It must NOT look AI-generated: use his real story,
 real screenshots, distinctive design. Avoid generic gradients, stock card grids, boilerplate copy.
@@ -76,6 +76,9 @@ Kenji's resumes (not in the repo) are the source for facts; newer than handoff.m
 Contact email on the site: the one in `profile.js`. Never publish phone, address, birth date or other
 personal data. Personal files go in `private/` (gitignored). `problem`/`result` stay TODO until Kenji
 supplies them.
+
+Public resume: `public/resume.pdf` is the ATS resume without phone number or street address.
+Check any replacement for personal data before committing it.
 
 ## Effects
 Each is a component in `src/effects/`, switched on or off in `src/effects/settings.js`.
