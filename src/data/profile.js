@@ -7,7 +7,7 @@ export const profile = {
     "TODO: a few lines about who you are, in your own words.",
     "TODO: who you were, and what changed.",
   ],
-  photo: null, // later: "/photo.jpg"
+  photo: null, // put your picture at public/photo.jpg, then write "/photo.jpg" here
   links: {
     email: "TODO: email address",
     linkedin: "TODO: LinkedIn URL",

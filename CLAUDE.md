@@ -65,3 +65,11 @@ Kenji left the final call to Claude: pure black `#000`, gold `#ffc53d`, off-whit
 Bricolage Grotesque (headings) + Instrument Sans (body), pill-shaped buttons and flow nodes,
 Spotlight on a solid gold block. Values live in `src/styles/tokens.css`. No gradients, glows
 or identical card grids.
+
+Title screen (Stage 4, Kenji's reference): full-screen photo with flat gold multiplied over it, a
+dark fade at the bottom (the one allowed gradient), name bottom-left, headline and buttons
+bottom-right. The photo lives here, not in About. Placeholder: `public/photo-placeholder.svg`.
+
+## Effects
+Each is a component in `src/effects/`, switched on or off in `src/effects/settings.js`.
+All are off under `prefers-reduced-motion`.

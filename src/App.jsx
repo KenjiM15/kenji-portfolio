@@ -6,6 +6,11 @@ import Timeline from "./components/Timeline";
 import { profile } from "./data/profile";
 import { projects } from "./data/projects";
 import { timeline } from "./data/timeline";
+import Cursor from "./effects/Cursor";
+import MagneticButtons from "./effects/MagneticButtons";
+import ScrollReveal from "./effects/ScrollReveal";
+import { effects } from "./effects/settings";
+import TimelineLine from "./effects/TimelineLine";
 
 // App only decides the order of the sections and what data each one gets.
 export default function App() {
@@ -18,6 +23,11 @@ export default function App() {
         <Projects items={projects} />
       </main>
       <Contact links={profile.links} />
+
+      {effects.reveals && <ScrollReveal />}
+      {effects.timeline && <TimelineLine />}
+      {effects.magnetic && <MagneticButtons />}
+      {effects.cursor && <Cursor />}
     </>
   );
 }
