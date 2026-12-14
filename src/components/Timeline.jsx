@@ -3,11 +3,14 @@ export default function Timeline({ items }) {
   return (
     <section id="story">
       <h2>Timeline</h2>
-      <ol>
+      <ol className="timeline">
         {items.map((item) => (
           <li key={item.title}>
-            <strong>{item.year}</strong>: {item.title}
-            <p>{item.detail}</p>
+            <span className="year">{item.year}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </div>
           </li>
         ))}
       </ol>

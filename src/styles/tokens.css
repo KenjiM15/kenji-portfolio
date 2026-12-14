@@ -1,0 +1,16 @@
+/* The theme. Change a value here and it changes everywhere it is used. */
+:root {
+  --black: #000000;
+  --surface: #17150f;
+  --gold: #ffc53d;
+  --text: #f4f1e8;
+  --muted: #aaa494;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+
+  /* The same left and right margin on every section, centred on wide screens. */
+  --edge: max(1.25rem, 6vw, calc((100% - 72rem) / 2));
+  --section-gap: clamp(4rem, 10vw, 9rem);
+  --round: 999px;
+}

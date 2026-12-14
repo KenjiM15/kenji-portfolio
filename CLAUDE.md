@@ -59,3 +59,9 @@ the uijonah "Slick" reference link.
 5. three.js hero
 6. Project showcases (FlowDiagram, MiniDemo, galleries)
 7. Contact (Formspree) + Netlify deploy
+
+## Visual design (decided in Stage 3)
+Kenji left the final call to Claude: pure black `#000`, gold `#ffc53d`, off-white text,
+Bricolage Grotesque (headings) + Instrument Sans (body), pill-shaped buttons and flow nodes,
+Spotlight on a solid gold block. Values live in `src/styles/tokens.css`. No gradients, glows
+or identical card grids.

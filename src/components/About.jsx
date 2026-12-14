@@ -1,16 +1,18 @@
 export default function About({ profile }) {
   return (
-    <section id="about">
-      <h2>About</h2>
+    <section id="about" className="about">
+      <div className="story">
+        <h2>About</h2>
+        {profile.story.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
       {/* condition ? A : B means "if there is a photo show it, otherwise the note" */}
       {profile.photo ? (
-        <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="240" />
+        <img className="photo" src={profile.photo} alt={`Portrait of ${profile.name}`} />
       ) : (
-        <p>TODO: your photo</p>
+        <div className="photo-missing">TODO: your photo</div>
       )}
-      {profile.story.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
-      ))}
     </section>
   );
 }
