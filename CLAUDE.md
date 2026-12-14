@@ -1,0 +1,61 @@
+# CLAUDE.md: Kenji's Portfolio
+
+Full background and decisions: `handoff.md`. Read it when you need detail.
+
+## Who and why
+Portfolio for Kenji: CS graduate, Bacolod, Philippines. Builds AI automation (mainly Make.com).
+For job applications and freelance clients. Audience: recruiters, tech leads, automation clients.
+Theme: black and gold with "AI-style flair". It must NOT look AI-generated: use his real story,
+real screenshots, distinctive design. Avoid generic gradients, stock card grids, boilerplate copy.
+
+## Working style (required)
+- Kenji is learning React. Before each change, explain in plain language what and why.
+- Small stages. End each with a suggested commit message, and tell Kenji it's ready to commit.
+- Give one small hands-on exercise per stage.
+- Don't move to the next stage until Kenji says so.
+
+## No invented facts
+- Never make up facts about Kenji, his history, or his projects (results, metrics, clients, dates, links).
+- Where info is missing, use an obvious placeholder like `"TODO: Kenji to supply"`.
+- Known project facts are in handoff.md section 4. Confirm wording with Kenji before publishing. In particular:
+  - WTG v3 is planned, not done. Don't claim React/Tailwind for it.
+  - Gardenia: proposal pending. Say built/prototyped, not "deployed at client".
+  - Prom e-ticket pieces: status unconfirmed. Ask.
+
+## Stack
+React + Vite · GSAP + ScrollTrigger · three.js (hero only, lazy, with static fallback for
+`prefers-reduced-motion` and mobile/low-power) · Formspree (contact) · Git + GitHub · Netlify.
+
+## Structure
+- `src/data/`: `projects.js`, `timeline.js`, `profile.js` (all content lives here)
+- `src/components/`: Hero, About, Timeline, Projects, ProjectCard, FlowDiagram, MiniDemo, Contact, Cursor
+- `src/styles/tokens.css`: theme CSS variables
+- `public/projects/`: screenshots (blur private data) · `public/photo.jpg` · `public/resume.pdf` (optional)
+
+## Data-driven design
+- Adding a project = one object in `projects.js` + images. No layout edits.
+- Project fields: id, title, tagline, year, category, tools[], problem, result, images[], flow[], demo, featured.
+- `featured` → spotlight; all projects → filterable grid. Filter tags come from `category`/`tools`.
+- `FlowDiagram` renders any project's `flow` list of steps.
+
+## Decided with Kenji in Claude Code
+- Project detail: expands in place (full-screen panel on the same page, no router). Every project
+  must still show its flow diagram, screenshots, and mini-demo clearly.
+- Creativity: full showpiece, built in layers. Each effect (3D hero, scroll storytelling, magnetic
+  buttons, cursor) is its own component that can be switched off. Site must work fully without them.
+  Trim anything too heavy after the phone/Lighthouse check in Stage 7.
+- Content: obvious TODO placeholders until Stage 6, then swap in Kenji's real content.
+- GitHub repo already exists and is linked as `origin` (KenjiM15/kenji-portfolio).
+
+## Not decided yet (ask, don't assume)
+Exact colors (idea: `#0a0a0a` bg, `#d4af37`-range gold, off-white text), fonts, layout details,
+the uijonah "Slick" reference link.
+
+## Build stages (one commit each)
+1. Setup
+2. Layout skeleton + placeholder data
+3. Black/gold styling, responsive
+4. GSAP: reveals, timeline, magnetic buttons, cursor
+5. three.js hero
+6. Project showcases (FlowDiagram, MiniDemo, galleries)
+7. Contact (Formspree) + Netlify deploy
