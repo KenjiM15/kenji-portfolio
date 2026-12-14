@@ -1,6 +1,8 @@
 // On/off switches. Set any one to false and the site still works.
 export const effects = {
-  reveals: true, // content rises into view
+  reveals: true, // name and headings rise from a mask, cards rise into view
+  words: true, // the About text lights up word by word
+  pageSlide: true, // the page slides over the title screen
   timeline: true, // gold line fills as you scroll
   magnetic: true, // buttons lean towards the mouse
   cursor: true, // gold ring follows the mouse

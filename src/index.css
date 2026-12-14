@@ -120,7 +120,8 @@ section,
   position: absolute;
   inset: 0;
   z-index: -1; /* below the gold field */
-  background: linear-gradient(to bottom, var(--gold) 30%, var(--black) 92%);
+  /* gold fills whatever the gradient leaves uncovered when PageSlide moves it down */
+  background: linear-gradient(to bottom, var(--gold) 30%, var(--black) 92%) no-repeat var(--gold);
 }
 
 .hero-figure {
@@ -129,13 +130,13 @@ section,
   z-index: 1; /* above the gold field, so specks drift behind you */
   overflow: hidden;
   pointer-events: none;
+  display: flex; /* centres you, even when the photo is wider than the screen */
+  justify-content: center;
+  align-items: flex-end;
 }
 
 .hero-figure img {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  translate: -50% 0;
+  flex-shrink: 0;
   height: 94%;
   width: auto;
   max-width: none;
@@ -162,6 +163,29 @@ main,
   font-size: clamp(5rem, 17vw, 14rem);
   line-height: 0.95;
   letter-spacing: -0.05em;
+}
+
+/* The mask for the name: anything outside the h1 box is hidden. */
+.hero h1 {
+  overflow: hidden;
+  padding-block: 0.08em 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.hero .rise {
+  display: block;
+}
+
+/* Rounded top of the page, drawn only while effects/PageSlide.jsx is on. */
+main.slides::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 2rem;
+  border-radius: 2rem 2rem 0 0;
+  background: var(--black);
 }
 
 .hero .headline {
@@ -523,12 +547,15 @@ body:has(.panel[open]) {
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 760px) {
   .hero-media {
-    background: linear-gradient(to bottom, var(--gold) 20%, var(--black) 76%);
+    background-image: linear-gradient(to bottom, var(--gold) 20%, var(--black) 76%);
+  }
+
+  .hero-figure {
+    align-items: flex-start;
   }
 
   .hero-figure img {
-    bottom: auto;
-    top: 5%;
+    margin-top: 5svh;
     height: 70%;
   }
 

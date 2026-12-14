@@ -10,7 +10,9 @@ export default function Hero({ profile }) {
           <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
         </div>
       )}
-      <h1>{profile.name}</h1>
+      <h1>
+        <span className="rise">{profile.name}</span>
+      </h1>
       <div className="hero-side">
         <p className="headline">{profile.headline}</p>
         <p className="location">{profile.location}</p>

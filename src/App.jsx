@@ -9,9 +9,11 @@ import { timeline } from "./data/timeline";
 import Cursor from "./effects/Cursor";
 import GoldField from "./effects/GoldField";
 import MagneticButtons from "./effects/MagneticButtons";
+import PageSlide from "./effects/PageSlide";
 import ScrollReveal from "./effects/ScrollReveal";
 import { effects } from "./effects/settings";
 import TimelineLine from "./effects/TimelineLine";
+import WordLight from "./effects/WordLight";
 
 // App only decides the order of the sections and what data each one gets.
 export default function App() {
@@ -27,6 +29,8 @@ export default function App() {
       <Contact links={profile.links} formId={profile.formspreeId} />
 
       {effects.reveals && <ScrollReveal />}
+      {effects.words && <WordLight />}
+      {effects.pageSlide && <PageSlide />}
       {effects.timeline && <TimelineLine />}
       {effects.magnetic && <MagneticButtons />}
       {effects.cursor && <Cursor />}

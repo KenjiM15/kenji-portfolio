@@ -84,6 +84,9 @@ Gold field (Stage A of the motion upgrade): one fixed canvas behind the whole pa
 (`GoldField.jsx` decides, `GoldParticles.jsx` draws). Layers: backdrop -1, field 0, photo and content 1.
 Phones get fewer specks; under 40 fps it halves the specks and resolution.
 
+Entrances (Stage B): mask reveal on name and headings (`ScrollReveal.jsx`), word-by-word About
+text (`WordLight.jsx`), page slides over the title screen (`PageSlide.jsx`).
+
 ## Motion upgrade plan (after uijonah research)
 A gold field everywhere · B entrances (mask reveal, word-by-word text, sections slide over hero) ·
 C signature "Hold to run" automation demo · D project polish (card expands into panel, staged
