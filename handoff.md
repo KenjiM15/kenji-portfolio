@@ -146,7 +146,7 @@ const all = projects;
 1. **WTG Bacolod Staycations booking automation** (Make.com): webhooks, Google Sheets, Gmail, PDF generation. A "v3" upgrade (Tally forms, better UX) is planned but **not done**. Do not claim React/Tailwind for WTG v3 on the site (Kenji explicitly excluded this on his resume).
 2. **AI-Powered Lead Research & Automated Scheduling System** (2025; resume title): Tally, Browse AI, Google Sheets, an AI local agent, Google Calendar, Gmail. Built as two Make.com scenarios.
 3. **Automated Gmail-to-Telegram Alert System** (2026, independent): Google Apps Script polls Gmail every minute for alarm emails, sends via webhook to Make, which posts to a Telegram group through a bot.
-4. **Prom QR photo/video upload page + e-ticket/QR check-in** (for next year's prom, about 300 students): free stack, Crazy Rich Asians theme, students can review and remove their own uploads; separate e-ticket systems for live-viewing attendees and for students/promdates. Photo upload is feature complete; check status of the e-ticket pieces with Kenji.
+4. **Prom QR photo/video upload page + e-ticket/QR check-in** (for next year's prom, about 300 students): free stack, theme kept private until the event, students can review and remove their own uploads; separate e-ticket systems for live-viewing attendees and for students/promdates. Photo upload is feature complete; check status of the e-ticket pieces with Kenji.
 5. **Gardenia daily store-inventory reporting** (mobile form to Google Sheets) for a Gardenia products delivery company in Manila. A proposal to the company is **pending**, so present it honestly (built/prototyped, not "deployed at client" unless Kenji confirms).
 
 ### Proposed, not decided (confirm with Kenji)
