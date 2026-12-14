@@ -7,6 +7,7 @@ import { profile } from "./data/profile";
 import { projects } from "./data/projects";
 import { timeline } from "./data/timeline";
 import Cursor from "./effects/Cursor";
+import GoldField from "./effects/GoldField";
 import MagneticButtons from "./effects/MagneticButtons";
 import ScrollReveal from "./effects/ScrollReveal";
 import { effects } from "./effects/settings";
@@ -16,6 +17,7 @@ import TimelineLine from "./effects/TimelineLine";
 export default function App() {
   return (
     <>
+      {effects.particles && <GoldField />}
       <Hero profile={profile} />
       <main>
         <About profile={profile} />

@@ -119,6 +119,7 @@ section,
 .hero-media {
   position: absolute;
   inset: 0;
+  z-index: -1; /* below the gold field */
   isolation: isolate; /* keeps the blend inside the photo */
 }
 
@@ -149,16 +150,20 @@ section,
   background: linear-gradient(to top, var(--black) 8%, rgb(0 0 0 / 0.75) 32%, transparent 68%);
 }
 
-.hero-particles {
-  position: absolute;
+/* Layers, bottom to top: page background, photo (-1), gold field (0), content (1). */
+.gold-field {
+  position: fixed;
   inset: 0;
-  overflow: hidden;
-  pointer-events: none;
+  z-index: 0;
+  pointer-events: none; /* clicks pass straight through */
 }
 
 .hero h1,
-.hero-side {
-  position: relative; /* sits above the photo and particles */
+.hero-side,
+main,
+.contact {
+  position: relative;
+  z-index: 1;
 }
 
 .hero h1 {

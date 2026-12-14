@@ -79,6 +79,16 @@ supplies them.
 ## Effects
 Each is a component in `src/effects/`, switched on or off in `src/effects/settings.js`.
 All are off under `prefers-reduced-motion`.
+Gold field (Stage A of the motion upgrade): one fixed canvas behind the whole page
+(`GoldField.jsx` decides, `GoldParticles.jsx` draws). Layers: photo -1, field 0, content 1.
+Phones get fewer specks; under 40 fps it halves the specks and resolution.
+
+## Motion upgrade plan (after uijonah research)
+A gold field everywhere · B entrances (mask reveal, word-by-word text, sections slide over hero) ·
+C signature "Hold to run" automation demo · D project polish (card expands into panel, staged
+focus, rubber band, pulse on send) · E UX laws (fewer chips, bigger targets, sticky mini nav).
+Take uijonah's techniques, not his look (no red, cream or mono labels). No invented 3D object:
+Kenji's "object" is his automation flow.
 
 ## Project list rule
 Only `independent: true` projects get "View project" (panel). Academic and internship projects
