@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import ScenarioCanvas from "./ScenarioCanvas";
 
 // Things you can play with.
 const SECONDS_TO_RUN = 2.8; // how long you hold to reach the last step
 const SECONDS_TO_DRAIN = 0.6; // how fast it empties if you let go early
 
 // A simulation of an automation running. Nothing is really sent anywhere.
-export default function HoldToRun({ steps }) {
+export default function HoldToRun({ steps, branch }) {
   const [progress, setProgress] = useState(0); // 0 = not started, 1 = finished
   const [mode, setMode] = useState("idle"); // "idle", "hold" or "auto" (plays by itself)
 
@@ -44,7 +45,7 @@ export default function HoldToRun({ steps }) {
   // Letting go only stops a hold, not an automatic play.
   const release = () => setMode((now) => (now === "hold" ? "idle" : now));
 
-  // How many steps are lit, and how far the pulse is along the wire to the next one.
+  // How many steps are lit, and how far the dot is along the link to the next one.
   const position = progress > 0 ? progress * (steps.length - 1) + 1 : 0;
   const lit = Math.floor(position);
   const wire = position - lit;
@@ -55,7 +56,9 @@ export default function HoldToRun({ steps }) {
 
   return (
     <div className={done ? "run done" : "run"}>
-      <div className="run-control">
+      <ScenarioCanvas steps={steps} branch={branch} lit={lit} wire={wire} />
+
+      <div className="run-bar">
         <button
           type="button"
           className="run-button"
@@ -87,29 +90,17 @@ export default function HoldToRun({ steps }) {
           </svg>
           <span>{done ? "Run again" : running ? "Running" : "Hold to run"}</span>
         </button>
-        {!done && (
-          <button type="button" className="run-auto" onClick={() => start("auto")}>
-            Play it for me
-          </button>
-        )}
+        <div className="run-text">
+          <p className="run-status" aria-live="polite">
+            {status}
+          </p>
+          {!done && (
+            <button type="button" className="run-auto" onClick={() => start("auto")}>
+              Play it for me
+            </button>
+          )}
+        </div>
       </div>
-
-      <ol className="flow" aria-label="How it works">
-        {steps.map((step, index) => (
-          <li
-            key={step}
-            className={index < lit ? "lit" : undefined}
-            style={{ "--wire": index < lit ? 1 : index === lit ? wire : 0 }}
-          >
-            {step}
-            {index === lit && lit > 0 && <span className="pulse" aria-hidden="true" />}
-          </li>
-        ))}
-      </ol>
-
-      <p className="run-status" aria-live="polite">
-        {status}
-      </p>
     </div>
   );
 }

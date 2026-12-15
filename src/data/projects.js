@@ -1,6 +1,7 @@
 // One object per project. To add a project, add an object. No layout edits needed.
 // independent: true gives a "View project" button; others show their details in the list.
 // flow: the steps in order. demo: true adds the click-through walkthrough.
+// branch (optional): a second route out of one flow step, drawn like a Make.com router.
 // images: paths such as "/projects/wtg-1.png" (blur private data first).
 export const projects = [
   {
@@ -44,6 +45,7 @@ export const projects = [
       "Calendar confirmed",
       "Staff email",
     ],
+    branch: { from: "Conflict check", when: "If dates clash", step: "flagged by email" },
     demo: true,
     featured: true,
   },

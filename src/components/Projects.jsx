@@ -32,19 +32,23 @@ export default function Projects({ items }) {
         <h2>Spotlight</h2>
         {featured.map((project) => (
           <article className="project" key={project.id}>
-            <div>
-              <h3>{project.title}</h3>
-              <p>{project.tagline}</p>
-              <p className="meta">
-                {project.category}, {project.year}
-              </p>
-              <p>{project.highlights[0]}</p>
-              <button type="button" className="button dark" onClick={(event) => openPanel(project, event.currentTarget.closest("article"))}>
-                View project
-              </button>
+            <div className="spotlight-intro">
+              <div>
+                <h3>{project.title}</h3>
+                <p>{project.tagline}</p>
+                <p className="meta">
+                  {project.category}, {project.year}
+                </p>
+              </div>
+              <div>
+                <p>{project.highlights[0]}</p>
+                <button type="button" className="button dark" onClick={(event) => openPanel(project, event.currentTarget.closest("article"))}>
+                  View project
+                </button>
+              </div>
             </div>
             {effects.holdDemo ? (
-              <HoldToRun steps={project.flow} />
+              <HoldToRun steps={project.flow} branch={project.branch} />
             ) : (
               <FlowDiagram steps={project.flow} />
             )}

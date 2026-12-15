@@ -351,26 +351,38 @@ main.slides::before {
   background: var(--black);
 }
 
-/* ---------- Hold to run (components/HoldToRun.jsx) ---------- */
-.run {
-  display: flex;
-  flex-wrap: wrap; /* the button moves above the steps when space is tight */
-  align-items: center;
-  gap: 1.5rem 2.5rem;
+/* ---------- Spotlight: intro in two columns, then the scenario across the full width ---------- */
+.spotlight .project {
+  grid-template-columns: 1fr;
+  gap: 3rem;
 }
 
-.run-control {
+.spotlight-intro {
   display: grid;
-  justify-items: center;
-  gap: 0.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 3rem;
+  align-items: end;
+}
+
+/* ---------- Hold to run (components/HoldToRun.jsx) ---------- */
+.run {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.run-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
 }
 
 .run-button {
   position: relative;
   display: grid;
   place-items: center;
-  width: 9rem;
-  height: 9rem;
+  width: 8rem;
+  height: 8rem;
   border: 0;
   border-radius: 50%;
   background: var(--black);
@@ -384,7 +396,7 @@ main.slides::before {
 }
 
 .run-button:active {
-  scale: 0.95;
+  scale: 0.92; /* the wind-up before the run */
 }
 
 .run-button:focus-visible {
@@ -404,68 +416,23 @@ main.slides::before {
   stroke-dasharray: 1;
 }
 
-.run-auto {
-  min-height: 2.75rem;
-  border: 0;
-  background: none;
-  color: var(--black);
-  text-decoration: underline;
+.run-text {
+  flex: 1 1 16rem;
 }
 
 .run-status {
-  flex-basis: 100%;
   min-height: 3.1em; /* room for two lines, so nothing jumps */
   margin: 0;
   font-weight: 600;
 }
 
-/* Steps wait faded, then turn solid as the pulse reaches them. */
-.spotlight .run .flow li {
-  margin-top: 1.5rem;
-  background: rgb(0 0 0 / 0.1);
+.run-auto {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--black);
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-
-.spotlight .run .flow li:first-child {
-  margin-top: 0;
-}
-
-.spotlight .run .flow li.lit {
-  background: var(--black);
-  color: var(--gold);
-}
-
-.spotlight .run .flow li + li::before {
-  height: 1.5rem;
-  background: rgb(0 0 0 / 0.2);
-}
-
-.run .flow li + li::after {
-  content: "";
-  position: absolute;
-  bottom: 100%;
-  left: 1.5rem;
-  width: 3px;
-  height: 1.5rem;
-  background: var(--black);
-  transform: scaleY(var(--wire));
-  transform-origin: top;
-}
-
-/* The travelling dot. */
-.run .pulse {
-  position: absolute;
-  z-index: 1;
-  bottom: calc(100% + (1 - var(--wire)) * 1.5rem - 6px);
-  left: calc(1.5rem - 4.5px);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--text);
-  box-shadow: 0 0 0 3px var(--black);
+  text-decoration: underline;
 }
 
 /* Confirmation: one ripple from the button when the run finishes. */
@@ -482,6 +449,143 @@ main.slides::before {
   to {
     box-shadow: 0 0 0 2rem rgb(0 0 0 / 0);
   }
+}
+
+/* ---------- The scenario canvas (components/ScenarioCanvas.jsx) ----------
+   Round modules joined by dotted links, like a Make.com scenario. */
+.scenario {
+  --node: 4rem;
+  --gap: 1rem;
+  position: relative;
+}
+
+.scenario ol {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin: 0;
+  padding: 1.75rem 0 0; /* room for the links that arch over */
+  list-style: none;
+}
+
+.scenario:has(.branch) ol {
+  padding-bottom: 9rem; /* room for the router's second route */
+}
+
+.scenario li,
+.scenario .branch {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.scenario .label {
+  max-width: 9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.scenario .node {
+  position: relative;
+  z-index: 1; /* above the links, so the dot disappears into it */
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 3px solid var(--black);
+  border-radius: 50%;
+  background: var(--gold);
+  color: transparent; /* the tick shows only once the module has run */
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.scenario .node svg {
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scenario .node .solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* The trigger, the router and the second route always show their icon. */
+.scenario .trigger > .node,
+.scenario .router > .node,
+.scenario .branch .node {
+  color: var(--black);
+}
+
+.scenario li.lit > .node {
+  background: var(--black);
+  color: var(--gold);
+}
+
+/* The router's second route: dashed, because this run does not take it. */
+.scenario .branch {
+  position: absolute;
+  top: calc(100% + 2.5rem);
+  left: calc(50% + var(--gap) / 2); /* centred between the router and the next module */
+  width: 100%;
+}
+
+.scenario .branch .node {
+  border-style: dashed;
+}
+
+.scenario .when {
+  font-weight: 400;
+}
+
+.scenario .links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scenario .link {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0 9; /* round dots */
+  opacity: 0.45;
+}
+
+.scenario .link.drawn {
+  stroke-linecap: butt;
+  stroke-dasharray: 1; /* with pathLength 1: one dash as long as the link */
+  opacity: 1;
+}
+
+.scenario .link.route.peek {
+  animation: peek 0.9s ease-out;
+}
+
+@keyframes peek {
+  40% {
+    opacity: 1;
+    stroke-width: 4;
+  }
+}
+
+.scenario-dot circle {
+  fill: var(--text);
+  stroke: var(--black);
+  stroke-width: 3;
 }
 
 /* ---------- Filters and project rows ---------- */
@@ -949,5 +1053,48 @@ html {
   .timeline li {
     grid-template-columns: 1fr;
     gap: 0.5rem;
+  }
+
+  .spotlight-intro {
+    grid-template-columns: 1fr;
+  }
+
+  /* The scenario turns into a column: module on the left, its name beside it. */
+  .scenario {
+    --node: 3.25rem;
+  }
+
+  .scenario ol {
+    grid-template-columns: 1fr;
+    row-gap: 1.75rem;
+    padding: 0;
+  }
+
+  .scenario:has(.branch) ol {
+    padding-bottom: 0;
+  }
+
+  .scenario li,
+  .scenario .branch {
+    grid-template-columns: var(--node) 1fr;
+    justify-items: start;
+    align-items: center;
+    column-gap: 1rem;
+    text-align: left;
+  }
+
+  .scenario .label {
+    max-width: none;
+  }
+
+  .scenario li.router {
+    margin-bottom: 5rem; /* room for the second route below it */
+  }
+
+  .scenario .branch {
+    top: calc(100% + 1.25rem);
+    right: 0;
+    left: calc(var(--node) + 1rem);
+    width: auto;
   }
 }
