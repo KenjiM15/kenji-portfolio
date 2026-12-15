@@ -29,7 +29,7 @@ export default function PageSlide() {
       });
 
       // The name and buttons fade out before the page reaches them.
-      gsap.to(".hero h1, .hero-side", {
+      gsap.to(".hero-top, .hero-name", {
         autoAlpha: 0,
         ease: "none",
         scrollTrigger: { trigger: ".hero", start: "10% top", end: "65% top", scrub: true },

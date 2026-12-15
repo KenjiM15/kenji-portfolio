@@ -9,9 +9,11 @@ import { projects } from "./data/projects";
 import { timeline } from "./data/timeline";
 import Cursor from "./effects/Cursor";
 import GoldField from "./effects/GoldField";
+import HeroDepth from "./effects/HeroDepth";
 import MagneticButtons from "./effects/MagneticButtons";
 import PageSlide from "./effects/PageSlide";
 import ScrollReveal from "./effects/ScrollReveal";
+import Spine from "./effects/Spine";
 import { effects } from "./effects/settings";
 import TimelineLine from "./effects/TimelineLine";
 import WordLight from "./effects/WordLight";
@@ -36,6 +38,8 @@ export default function App() {
       {effects.timeline && <TimelineLine />}
       {effects.magnetic && <MagneticButtons />}
       {effects.cursor && <Cursor />}
+      {effects.heroDepth && <HeroDepth />}
+      {effects.spine && <Spine />}
     </>
   );
 }

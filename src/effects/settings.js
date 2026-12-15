@@ -10,4 +10,6 @@ export const effects = {
   panelGrow: true, // a project panel grows out of the card you clicked
   miniNav: true, // small menu that stays on screen after the title
   particles: true, // gold field behind the whole page
+  heroDepth: true, // photo and name drift apart with the mouse
+  spine: true, // gold dotted line down the page, with a dot that follows your scroll
 };

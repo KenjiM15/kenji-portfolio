@@ -9,7 +9,7 @@ export default function Timeline({ items }) {
             <span className="year">{item.year}</span>
             <div>
               <h3>{item.title}</h3>
-              <p>{item.detail}</p>
+              {item.detail && <p>{item.detail}</p>}
             </div>
           </li>
         ))}

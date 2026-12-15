@@ -7,9 +7,16 @@ export default function ScrollReveal() {
     const mm = gsap.matchMedia();
 
     mm.add(calmMotionOk, () => {
-      // Title screen: the name rises out of its mask, then the details follow.
-      gsap.from(".hero h1 .rise", { yPercent: 115, duration: 1.1, ease: "expo.out" });
-      gsap.from(".hero-side > *", {
+      // Title screen: each letter rises out of the mask, arriving a little stretched,
+      // then settles (squash and stretch, follow-through). The details follow.
+      gsap.from(".hero-name .letter", {
+        yPercent: 110,
+        scaleY: 1.35,
+        duration: 1.1,
+        ease: "elastic.out(1, 0.55)",
+        stagger: 0.06,
+      });
+      gsap.from(".hero-top > *", {
         y: 48,
         autoAlpha: 0,
         duration: 0.9,

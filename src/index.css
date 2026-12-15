@@ -104,16 +104,42 @@ section,
   list-style: none;
 }
 
-/* ---------- Hero: photo behind, name bottom-left, details bottom-right ---------- */
+/* ---------- Hero: details at the top, photo in the middle, name across the bottom ---------- */
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 20rem);
-  align-content: end;
-  align-items: end;
-  gap: 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   min-height: 100svh;
-  padding-bottom: clamp(2rem, 6vw, 5rem);
+  padding-top: clamp(1.25rem, 3vw, 2.25rem);
+  padding-bottom: 0;
+}
+
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+  color: var(--black); /* black on the gold top of the screen */
+}
+
+.hero-top .headline {
+  max-width: 22rem;
+  margin: 0;
+}
+
+.hero-top .location {
+  margin: 0.4rem 0 0;
+}
+
+.hero-top .button-row {
+  align-items: center;
+  margin: 0;
+}
+
+.hero-top .button.dark {
+  margin: 0; /* .button.dark adds a top margin elsewhere */
 }
 
 .hero-media {
@@ -151,29 +177,36 @@ section,
   pointer-events: none; /* clicks pass straight through */
 }
 
-.hero h1,
-.hero-side,
+.hero-top,
+.hero-name,
 main,
 .contact {
   position: relative;
   z-index: 1;
 }
 
-.hero h1 {
-  font-size: clamp(5rem, 17vw, 14rem);
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+.hero-top {
+  z-index: 2;
 }
 
-/* The mask for the name: anything outside the h1 box is hidden. */
-.hero h1 {
+/* The name: as wide as the page (or half the screen tall at most), in front of your photo.
+   Its size is set by Hero.jsx so it always fits. overflow: hidden is the mask the letters rise from. */
+.hero-name {
+  z-index: 2;
+  margin: 0;
   overflow: hidden;
-  padding-block: 0.08em 0.14em;
-  margin-bottom: -0.14em;
+  padding-top: 0.06em;
+  color: var(--text);
+  font-size: 18vw; /* replaced by Hero.jsx once measured */
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  width: max-content; /* as wide as the letters, so Hero.jsx can measure them */
 }
 
-.hero .rise {
-  display: block;
+.hero-name .letter {
+  display: inline-block;
+  transform-origin: 50% 100%; /* letters squash and stretch from their feet */
 }
 
 /* Rounded top of the page, drawn only while effects/PageSlide.jsx is on. */
@@ -811,6 +844,70 @@ html {
   scroll-padding-top: 4rem;
 }
 
+/* ---------- Scenario spine (effects/Spine.jsx) ----------
+   A dotted line down the left margin, like the links between modules in Make.com. */
+.spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2; /* above the page, below the menu (5) and dialogs */
+  overflow: visible;
+  pointer-events: none;
+}
+
+.spine-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0 10; /* round dots, 10px apart */
+}
+
+.spine-line.done {
+  stroke-width: 2;
+  stroke-dasharray: none; /* the part the dot has passed is solid */
+}
+
+.spine .ring {
+  stroke-width: 2;
+  fill: var(--black);
+  transition: fill 0.3s;
+}
+
+.spine .gold .spine-line,
+.spine .gold .ring {
+  stroke: var(--gold);
+}
+
+.spine .gold .spine-dot,
+.spine .gold .spine-node.lit .ring,
+.spine .gold .trigger circle {
+  fill: var(--gold);
+}
+
+.spine .gold .trigger path {
+  fill: var(--black);
+}
+
+/* Over the gold Spotlight the same drawing is black. */
+.spine .black .spine-line,
+.spine .black .ring {
+  stroke: var(--black);
+}
+
+.spine .black .ring {
+  fill: var(--gold);
+}
+
+.spine .black .spine-dot,
+.spine .black .spine-node.lit .ring,
+.spine .black .trigger circle {
+  fill: var(--black);
+}
+
+.spine .black .trigger path {
+  fill: var(--gold);
+}
+
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 760px) {
   /* The menu moves to the bottom, where thumbs reach. */
@@ -832,13 +929,9 @@ html {
     background-image: linear-gradient(to bottom, var(--gold) 20%, var(--black) 76%);
   }
 
-  .hero-figure {
-    align-items: flex-start;
-  }
-
+  /* On phones you stand lower and smaller, so the headline and buttons sit on clear gold. */
   .hero-figure img {
-    margin-top: 5svh;
-    height: 70%;
+    height: 62%;
   }
 
   .project-row {
