@@ -3,7 +3,7 @@ export const effects = {
   reveals: true, // name and headings rise from a mask, cards rise into view
   words: true, // the About text lights up word by word
   pageSlide: true, // the page slides over the title screen
-  timeline: true, // gold line fills as you scroll
+  timeline: true, // timeline rows are "logged" one by one as you scroll
   magnetic: true, // buttons lean towards the mouse
   cursor: true, // gold ring follows the mouse
   holdDemo: true, // "Hold to run" simulation in the Spotlight
@@ -14,4 +14,5 @@ export const effects = {
   spine: true, // gold dotted line down the page, with a dot that follows your scroll
   rowPreview: true, // project screenshot follows the mouse in the project list
   chapters: true, // gold chapter grows in, its words light up, specks rest mid-page
+  sendDot: true, // a sent message flies into the inbox as a gold dot
 };

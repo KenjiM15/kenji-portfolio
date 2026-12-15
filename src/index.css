@@ -245,48 +245,87 @@ main.slides::before {
   font-size: 1.25rem;
 }
 
-/* ---------- Timeline: years in one column, events in the other ---------- */
+/* ---------- Timeline as a run history: status, year, what happened ---------- */
 .timeline {
-  --fill: 1; /* how much of the line is drawn: 0 to 1 */
-  position: relative;
+  display: grid;
+  gap: 0.75rem;
   margin: 0;
-  padding: 0 0 0 2rem;
+  padding: 0;
   list-style: none;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  border-radius: var(--round);
-  background: var(--gold);
-  transform: scaleY(var(--fill));
-  transform-origin: top;
 }
 
 .timeline li {
   display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
+  grid-template-columns: 10.5rem 6rem 1fr;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding: 1.4rem 1.75rem;
+  border-radius: 1.5rem;
+  background: var(--surface);
+}
+
+/* The status pill, like the "Success" label in Make's history. */
+.run-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-self: start;
+  padding: 0.35rem 0.85rem 0.35rem 0.55rem;
+  border-radius: var(--round);
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.run-pill svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The turning point stands out: outlined instead of filled. */
+.timeline [data-type="turning-point"] .run-pill {
+  background: none;
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+  color: var(--gold);
+}
+
+/* Before a row is logged (effects/TimelineLine.jsx): a grey pill with an empty circle. */
+.timeline li.waiting .run-pill {
+  background: var(--black);
+  outline: none;
+  color: var(--muted);
+}
+
+.timeline li.waiting .run-pill path {
+  opacity: 0;
 }
 
 .timeline .year {
   color: var(--gold);
   font-family: var(--font-display);
-  font-size: 2.5rem;
+  font-size: 1.75rem;
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 .timeline h3 {
-  font-size: 1.5rem;
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
 }
 
 .timeline p {
+  margin: 0;
   color: var(--muted);
 }
 
@@ -986,20 +1025,37 @@ body:has(.panel[open]) {
   left: -9999px;
 }
 
-/* One gold ripple when the message has gone. */
-@media (prefers-reduced-motion: no-preference) {
-  .contact-form .button.sent {
-    animation: sent 0.8s ease-out;
-  }
+/* The envelope beside "Message sent". effects/sendDot.js flies a gold dot into it. */
+.contact-form .inbox {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  color: var(--gold);
 }
 
-@keyframes sent {
-  from {
-    box-shadow: 0 0 0 0 rgb(255 197 61 / 0.7);
-  }
-  to {
-    box-shadow: 0 0 0 1.5rem rgb(255 197 61 / 0);
-  }
+.contact-form .inbox svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.send-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 6; /* above the menu, below the cursor ring */
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
 }
 
 .button:disabled {
@@ -1190,8 +1246,13 @@ html {
   }
 
   .timeline li {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 1rem;
+    padding: 1.2rem 1.25rem;
+  }
+
+  .timeline li > div {
+    grid-column: 1 / -1; /* what happened goes under the pill and the year */
   }
 
   .spotlight-intro {

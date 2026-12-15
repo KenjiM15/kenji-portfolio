@@ -1,22 +1,36 @@
 import { useEffect } from "react";
-import { calmMotionOk, gsap } from "./gsapSetup";
+import { calmMotionOk, gsap, ScrollTrigger } from "./gsapSetup";
 
-// Fills the gold line beside the timeline as you scroll past it.
+// The run history "logs" each timeline row as it scrolls into view:
+// its status pill waits, then pops to done (squash, then settle).
 export default function TimelineLine() {
   useEffect(() => {
     const mm = gsap.matchMedia();
 
     mm.add(calmMotionOk, () => {
-      gsap.fromTo(
-        ".timeline",
-        { "--fill": 0 },
-        {
-          "--fill": 1,
-          ease: "none",
-          // scrub ties the animation to the scroll position, forwards and back.
-          scrollTrigger: { trigger: ".timeline", start: "top 75%", end: "bottom 60%", scrub: true },
-        },
-      );
+      const rows = gsap.utils.toArray(".timeline li");
+      rows.forEach((row) => row.classList.add("waiting"));
+
+      const log = (row, delay = 0) => {
+        const pill = row.querySelector(".run-pill");
+        gsap.delayedCall(delay, () => {
+          row.classList.remove("waiting");
+          gsap.fromTo(
+            pill,
+            { scaleX: 1.25, scaleY: 0.75 },
+            { scaleX: 1, scaleY: 1, duration: 0.7, ease: "elastic.out(1, 0.4)" },
+          );
+        });
+      };
+
+      // Rows that arrive together log one after another, a fifth of a second apart.
+      ScrollTrigger.batch(rows, {
+        start: "top 80%",
+        once: true,
+        onEnter: (batch) => batch.forEach((row, index) => log(row, 0.35 + index * 0.2)),
+      });
+
+      return () => rows.forEach((row) => row.classList.remove("waiting"));
     });
 
     return () => mm.revert();
