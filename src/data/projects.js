@@ -3,6 +3,7 @@
 // flow: the steps in order. demo: true adds the click-through walkthrough.
 // branch (optional): a second route out of one flow step, drawn like a Make.com router.
 // images: paths such as "/projects/wtg-1.png" (blur private data first).
+// cover (optional): the screenshot shown in the project list (on hover, or as a thumbnail on phones).
 export const projects = [
   {
     id: "wtg-booking",
@@ -23,6 +24,7 @@ export const projects = [
       "Bookings come as unit only, unit with parking, or parking only. Each has to be recorded, checked for clashes, put on a calendar and turned into forms.",
     result:
       "A form response reaches the sheet and calendar on its own. Verifying payment in the app generates the documents, with the guest's signature, and clashes are flagged.",
+    cover: "/projects/booking-intake.webp",
     images: [
       "/projects/booking-intake.webp",
       "/projects/booking-confirm.webp",
@@ -66,6 +68,7 @@ export const projects = [
     problem:
       "A practice brief: a fictional web design freelancer has to research each enquiry, book a consultation and reply.",
     result: "In a test run, a request for a Saturday meeting got a reply offering three weekday times.",
+    cover: "/projects/lead-scenario-1.webp",
     images: [
       "/projects/lead-form.webp",
       "/projects/lead-scenario-1.webp",
@@ -136,6 +139,7 @@ export const projects = [
     problem:
       "Only ticket holders should join the Live Viewing, each ticket should count once, and guests' photos and videos should end up in one place.",
     result: "Scanning worked smoothly in testing. The system has not been used at the event yet.",
+    cover: "/projects/prom-dashboard.webp",
     images: [
       "/projects/prom-invite-top.webp",
       "/projects/prom-invite-venue.webp",
@@ -175,6 +179,7 @@ export const projects = [
     problem:
       "A delivery company needs each store's stock every day, to plan what the trucks carry the next day without anyone compiling figures by hand.",
     result: "A two-day rehearsal with sample data produced the expected report figures.",
+    cover: "/projects/gardenia-deliver.webp",
     images: [
       "/projects/gardenia-pin.webp",
       "/projects/gardenia-count-blank.webp",

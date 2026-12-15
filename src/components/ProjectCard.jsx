@@ -1,7 +1,10 @@
 // One project in the list. "onOpen" is a function handed down by the parent.
+// data-cover tells effects/RowPreview.jsx which screenshot to show when you hover over the row.
 export default function ProjectCard({ project, onOpen }) {
   return (
-    <article className="project-row">
+    <article className={project.independent ? "project-row opens" : "project-row"} data-cover={project.cover}>
+      {/* On phones (and with reduced motion) the screenshot sits in the row instead. */}
+      {project.cover && <img className="row-thumb" src={project.cover} alt="" loading="lazy" />}
       <div>
         <h3>{project.title}</h3>
         <p>{project.tagline}</p>
@@ -9,7 +12,7 @@ export default function ProjectCard({ project, onOpen }) {
       <p className="meta">
         {project.category}, {project.year}
       </p>
-      {/* Independent projects open the panel. The rest show their details right here. */}
+      {/* Independent projects open the panel. The whole row is the button's target (see index.css). */}
       {project.independent ? (
         <button
           type="button"

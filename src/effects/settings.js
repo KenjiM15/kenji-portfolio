@@ -12,4 +12,5 @@ export const effects = {
   particles: true, // gold field behind the whole page
   heroDepth: true, // photo and name drift apart with the mouse
   spine: true, // gold dotted line down the page, with a dot that follows your scroll
+  rowPreview: true, // project screenshot follows the mouse in the project list
 };

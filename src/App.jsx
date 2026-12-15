@@ -12,6 +12,7 @@ import GoldField from "./effects/GoldField";
 import HeroDepth from "./effects/HeroDepth";
 import MagneticButtons from "./effects/MagneticButtons";
 import PageSlide from "./effects/PageSlide";
+import RowPreview from "./effects/RowPreview";
 import ScrollReveal from "./effects/ScrollReveal";
 import Spine from "./effects/Spine";
 import { effects } from "./effects/settings";
@@ -40,6 +41,7 @@ export default function App() {
       {effects.cursor && <Cursor />}
       {effects.heroDepth && <HeroDepth />}
       {effects.spine && <Spine />}
+      {effects.rowPreview && <RowPreview />}
     </>
   );
 }

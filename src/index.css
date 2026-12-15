@@ -629,16 +629,90 @@ button.button {
 }
 
 .project-row {
+  position: relative; /* the button's hit area below covers the whole row */
   display: grid;
   grid-template-columns: 1fr 12rem auto;
   align-items: center;
   gap: 0.75rem 2rem;
-  margin-bottom: 2.75rem;
+  margin-bottom: 3.5rem;
 }
 
 .project-row h3 {
-  margin-bottom: 0.25rem;
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.6rem, 3.6vw, 3rem);
+  line-height: 1.05;
+  transition:
+    color 0.25s,
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.2); /* a small overshoot */
+}
+
+/* The whole row is one big target for "View project" (Fitts's law). */
+.project-row.opens .row-button::after {
+  content: "";
+  position: absolute;
+  inset: -1rem;
+  border-radius: 1.5rem;
+}
+
+.project-row.opens:hover h3,
+.project-row.opens:has(.row-button:focus-visible) h3 {
+  color: var(--gold);
+  translate: 0.6rem 0;
+}
+
+.project-row.opens:hover .row-button {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* Pressing must not shrink the button here: a shrinking button would shrink the row-wide target
+   with it, and the click would land outside. The title gives the press feedback instead. */
+.project-row.opens .row-button:active {
+  scale: none !important;
+}
+
+.project-row.opens:active h3 {
+  scale: 0.98;
+}
+
+/* The screenshot in the row: only on phones, touch screens and with reduced motion.
+   Elsewhere effects/RowPreview.jsx shows it next to the mouse instead. */
+.row-thumb {
+  display: none;
+}
+
+@media (hover: none), (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .row-thumb {
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 36rem;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 1rem;
+  }
+}
+
+/* ---------- Hover preview (effects/RowPreview.jsx) ---------- */
+.row-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4; /* above the page, below the menu (5) and the cursor ring (10) */
+  width: 24rem;
+  pointer-events: none;
+  visibility: hidden; /* GSAP shows it */
+}
+
+.row-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 1rem;
+  background: var(--surface);
 }
 
 .project-row p {
@@ -1041,6 +1115,10 @@ html {
   .project-row {
     grid-template-columns: 1fr;
     justify-items: start;
+  }
+
+  .project-row h3 {
+    font-size: 1.75rem;
   }
 
   .contact,
