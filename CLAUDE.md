@@ -35,6 +35,9 @@ React + Vite · GSAP + ScrollTrigger · three.js (hero only, lazy, with static f
 ## Data-driven design
 - Adding a project = one object in `projects.js` + images. No layout edits.
 - Project fields: id, title, tagline, year, category, tools[], problem, result, images[], flow[], demo, featured.
+  Added in the redesign (all optional): `cover` (list screenshot), `word` (the gold line),
+  `branch` (`{ from, when, step }`: a router route in the Spotlight canvas).
+- Section titles are statements, kept in `profile.titles`. Kenji approved the current wording.
 - `featured` → spotlight; all projects → filterable list. Filter tags come from `category` only.
 - `FlowDiagram` renders any project's `flow` list of steps.
 
@@ -68,8 +71,9 @@ or identical card grids.
 
 Title screen (Stage 4, Kenji's reference): Kenji's cut-out photo (`public/photo.webp`, background
 removed, gold tint baked in) on a gold backdrop fading to black (the one allowed gradient); gold
-specks pass behind him; name bottom-left, headline and buttons bottom-right. The photo lives here,
-not in About. The untouched original is in `private/`.
+specks pass behind him. Since the redesign: "Kenji" runs the full width across the bottom, in front
+of the photo (sized by `Hero.jsx`, at most half the screen tall); headline and buttons sit at the top.
+The photo lives here, not in About. The untouched original is in `private/`.
 
 ## Content source
 Kenji's resumes (not in the repo) are the source for facts; newer than handoff.md where they differ.
@@ -94,10 +98,31 @@ Signature demo (Stage C): `components/HoldToRun.jsx` in the Spotlight, using the
 project's `flow`. A simulation, and the page must keep saying so.
 
 Polish (Stage D): panel grows from and shrinks into its card (`ProjectPanel.jsx`), dimmed
-backdrop, rubber-band screenshot strip (`Gallery.jsx`), ripple on a sent message.
+backdrop, rubber-band screenshot strip (`Gallery.jsx`). (The ripple on send was replaced in redesign stage 5.)
 
 Ease of use (Stage E): category-only filters, targets at least 44px, `MiniNav.jsx` (top on
 desktop, bottom on phones), press feedback on buttons.
+
+## Redesign: the scenario spine (2026-12-15, all five stages shipped)
+Idea: Kenji's Make.com scenarios (round modules, dotted links) are the backbone of the page.
+Design doc: `docs/superpowers/specs/2026-12-15-portfolio-redesign-design.md`.
+1. Full-width name hero; `HeroDepth.jsx` (photo and name drift apart with the mouse);
+   `Spine.jsx` (dotted line down the left margin, a module per section heading, a scroll-following
+   dot that squashes into each module; black copy over gold sections).
+2. Spotlight demo drawn as a Make canvas (`components/ScenarioCanvas.jsx`, used by `HoldToRun.jsx`):
+   modules, arched dotted links, the booking router route "If dates clash: flagged by email"
+   (confirmed by Kenji). Dot: anticipation, arcs, stretch, follow-through.
+3. Big project rows; the whole row opens independent projects (row buttons don't shrink on press,
+   or the row-wide target collapses); `RowPreview.jsx` (cover follows the mouse); thumbnails in the
+   row on phones, touch screens and reduced motion. No gold light: it would be a glow.
+4. `Chapters.jsx`: gold chapter grows from a pill and lights "Bookings. Alarms. Tickets. Stock
+   counts." word by word (each word opens its project); gold specks rest (and stop drawing) over the
+   black middle of the page, shown on the title screen and at Contact.
+5. Timeline as a Make run history, newest first, status pills by `type` (`TimelineLine.jsx` logs each
+   row as it scrolls in; rows use `data-type`, not class names, to avoid clashing with `.project`);
+   `sendDot.js` flies a gold dot from Send into an envelope.
+Switches for these: `heroDepth`, `spine`, `rowPreview`, `chapters`, `sendDot` (plus the existing
+`holdDemo` and `timeline`). Final checks (phone, Lighthouse, real Formspree test) wait for Kenji.
 
 ## Motion upgrade plan (after uijonah research)
 A gold field everywhere · B entrances (mask reveal, word-by-word text, sections slide over hero) ·
