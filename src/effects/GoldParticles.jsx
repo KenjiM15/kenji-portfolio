@@ -112,6 +112,14 @@ export default function GoldParticles() {
 
     // Runs about 60 times a second: move every speck, then draw.
     const draw = (now) => {
+      // Resting (effects/Chapters.jsx hides the field): skip the work, and measure speed afresh later.
+      if (box.classList.contains("resting")) {
+        if (!checked) {
+          frames = 0;
+          started = now;
+        }
+        return;
+      }
       checkSpeed(now);
       const scroll = window.scrollY;
       const time = now / 1000;

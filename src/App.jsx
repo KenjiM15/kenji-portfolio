@@ -7,6 +7,7 @@ import Timeline from "./components/Timeline";
 import { profile } from "./data/profile";
 import { projects } from "./data/projects";
 import { timeline } from "./data/timeline";
+import Chapters from "./effects/Chapters";
 import Cursor from "./effects/Cursor";
 import GoldField from "./effects/GoldField";
 import HeroDepth from "./effects/HeroDepth";
@@ -27,11 +28,11 @@ export default function App() {
       {effects.miniNav && <MiniNav name={profile.name} />}
       <Hero profile={profile} />
       <main>
-        <About profile={profile} />
-        <Timeline items={timeline} />
-        <Projects items={projects} />
+        <About profile={profile} title={profile.titles.about} />
+        <Timeline items={timeline} title={profile.titles.story} />
+        <Projects items={projects} titles={profile.titles} />
       </main>
-      <Contact links={profile.links} resume={profile.resume} formId={profile.formspreeId} />
+      <Contact links={profile.links} resume={profile.resume} formId={profile.formspreeId} title={profile.titles.contact} />
 
       {effects.reveals && <ScrollReveal />}
       {effects.words && <WordLight />}
@@ -42,6 +43,7 @@ export default function App() {
       {effects.heroDepth && <HeroDepth />}
       {effects.spine && <Spine />}
       {effects.rowPreview && <RowPreview />}
+      {effects.chapters && <Chapters />}
     </>
   );
 }

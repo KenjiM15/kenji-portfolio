@@ -131,7 +131,7 @@ function measurePage() {
     path += ` C ${x + side} ${a + (b - a) * 0.3}, ${x + side} ${a + (b - a) * 0.7}, ${x} ${b}`;
   }
 
-  const gold = [...document.querySelectorAll(".spotlight")].map((el) => ({ top: pageTop(el), height: el.offsetHeight }));
+  const gold = [...document.querySelectorAll(".spotlight, .chapter")].map((el) => ({ top: pageTop(el), height: el.offsetHeight }));
 
   return {
     x,

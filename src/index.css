@@ -175,6 +175,12 @@ section,
   inset: 0;
   z-index: 0;
   pointer-events: none; /* clicks pass straight through */
+  transition: opacity 0.8s;
+}
+
+/* Over the black middle of the page the specks rest (effects/Chapters.jsx). */
+.gold-field.resting {
+  opacity: 0;
 }
 
 .hero-top,
@@ -349,6 +355,61 @@ main.slides::before {
 
 .spotlight .flow li::before {
   background: var(--black);
+}
+
+/* ---------- The gold chapter: one big line, each word opens a project ---------- */
+.chapter {
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+  min-height: 100svh;
+  margin-top: var(--section-gap);
+  padding-bottom: var(--section-gap);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.chapter + .spotlight {
+  margin-top: 0; /* one gold chapter, no black gap */
+}
+
+.chapter-line {
+  margin: 0;
+  color: var(--black); /* headings are gold elsewhere */
+  font-size: clamp(3rem, 9.5vw, 9.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.chapter-word {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.08em;
+  transition: text-decoration-color 0.2s;
+}
+
+.chapter-word:hover,
+.chapter-word:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.chapter-word:focus-visible {
+  outline-color: var(--black);
+}
+
+.chapter-note {
+  max-width: 32rem;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
 /* ---------- Spotlight: intro in two columns, then the scenario across the full width ---------- */

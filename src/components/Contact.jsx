@@ -2,11 +2,11 @@ import ContactForm from "./ContactForm";
 
 const names = { email: "Email me", linkedin: "LinkedIn", github: "GitHub" };
 
-export default function Contact({ links, resume, formId }) {
+export default function Contact({ links, resume, formId, title }) {
   return (
     <footer id="contact" className="contact">
       <div>
-        <h2>Contact</h2>
+        <h2>{title}</h2>
         {/* Object.entries turns { email: "...", github: "..." } into a list we can map over. */}
         <ul className="button-row">
           {Object.entries(links)

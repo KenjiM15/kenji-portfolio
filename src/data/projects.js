@@ -4,9 +4,11 @@
 // branch (optional): a second route out of one flow step, drawn like a Make.com router.
 // images: paths such as "/projects/wtg-1.png" (blur private data first).
 // cover (optional): the screenshot shown in the project list (on hover, or as a thumbnail on phones).
+// word (optional): one word for the big gold line ("Bookings. Alarms. ..."). It opens the project.
 export const projects = [
   {
     id: "wtg-booking",
+    word: "Bookings",
     independent: true,
     title: "WTG Bacolod Booking Automation",
     tagline: "Booking management for a condo rental business",
@@ -90,6 +92,7 @@ export const projects = [
   },
   {
     id: "gmail-telegram-alerts",
+    word: "Alarms",
     independent: true,
     title: "Automated Gmail-to-Telegram Alert System",
     tagline: "Solar alarm emails sent to a Telegram group, checked every minute",
@@ -122,6 +125,7 @@ export const projects = [
   },
   {
     id: "prom-qr",
+    word: "Tickets",
     independent: true,
     title: "Prom Tickets, Check-in and Photo Upload",
     tagline: "Invitation, QR tickets, check-in, live dashboard and photo upload",
@@ -163,6 +167,7 @@ export const projects = [
   },
   {
     id: "gardenia-inventory",
+    word: "Stock counts",
     independent: true,
     title: "Gardenia Delivery Daily Inventory System",
     tagline: "Daily store stock, recorded on a phone",

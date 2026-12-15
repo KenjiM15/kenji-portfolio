@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { ScrollTrigger } from "../effects/gsapSetup";
 import { effects } from "../effects/settings";
 import FlowDiagram from "./FlowDiagram";
@@ -6,12 +6,13 @@ import HoldToRun from "./HoldToRun";
 import ProjectCard from "./ProjectCard";
 import ProjectPanel from "./ProjectPanel";
 
-export default function Projects({ items }) {
+export default function Projects({ items, titles }) {
   const [filter, setFilter] = useState("All");
   const [open, setOpen] = useState(null); // { project, from: its card }, or null
   const openPanel = (project, from) => setOpen({ project, from });
 
   const featured = items.filter((project) => project.featured);
+  const worded = items.filter((project) => project.word); // the big gold line
 
   // Filter buttons build themselves: "All" plus every category. Few choices, quick to pick.
   const tags = ["All", ...new Set(items.map((project) => project.category))];
@@ -28,8 +29,29 @@ export default function Projects({ items }) {
 
   return (
     <div id="projects">
+      {worded.length > 0 && (
+        // One gold chapter: the big line, then the Spotlight. Each word opens its project.
+        <section className="chapter">
+          <h2 className="chapter-line">
+            {worded.map((project) => (
+              <Fragment key={project.id}>
+                <button
+                  type="button"
+                  className="chapter-word"
+                  onClick={(event) => openPanel(project, event.currentTarget)}
+                  aria-label={`${project.word}: open ${project.title}`}
+                >
+                  {project.word}.
+                </button>{" "}
+              </Fragment>
+            ))}
+          </h2>
+          <p className="chapter-note">{titles.chapter}</p>
+        </section>
+      )}
+
       <section className="spotlight">
-        <h2>Spotlight</h2>
+        <h2>{titles.spotlight}</h2>
         {featured.map((project) => (
           <article className="project" key={project.id}>
             <div className="spotlight-intro">
@@ -57,7 +79,7 @@ export default function Projects({ items }) {
       </section>
 
       <section>
-        <h2>All projects</h2>
+        <h2>{titles.projects}</h2>
         <div className="filters" role="group" aria-label="Filter projects">
           {tags.map((tag) => (
             <button

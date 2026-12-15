@@ -8,10 +8,10 @@ const inWords = (text) =>
     </Fragment>
   ));
 
-export default function About({ profile }) {
+export default function About({ profile, title }) {
   return (
     <section id="about" className="about">
-      <h2>About</h2>
+      <h2>{title}</h2>
       <div className="story">
         <p>{inWords(profile.fullName)}</p>
         {profile.story.map((paragraph) => (

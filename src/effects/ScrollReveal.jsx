@@ -27,7 +27,7 @@ export default function ScrollReveal() {
 
       // Headings: slide up from behind an invisible edge.
       // clip-path is the mask; it opens at the same speed the heading moves.
-      gsap.utils.toArray("main h2, .contact h2").forEach((heading) => {
+      gsap.utils.toArray("main h2:not(.chapter-line), .contact h2").forEach((heading) => {
         gsap.fromTo(
           heading,
           { yPercent: 100, clipPath: "inset(0% -10% 100% -10%)" },

@@ -13,4 +13,5 @@ export const effects = {
   heroDepth: true, // photo and name drift apart with the mouse
   spine: true, // gold dotted line down the page, with a dot that follows your scroll
   rowPreview: true, // project screenshot follows the mouse in the project list
+  chapters: true, // gold chapter grows in, its words light up, specks rest mid-page
 };

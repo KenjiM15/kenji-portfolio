@@ -6,6 +6,15 @@ export const profile = {
   headline: "I build automations with Make.com and Google Apps Script",
   location: "Silay City, Philippines",
   resume: "/resume.pdf", // public copy: no phone number or street address
+  // Section titles. Statements instead of "About" or "Contact", so the page sounds like you.
+  titles: {
+    about: "The short version",
+    story: "How I got here",
+    chapter: "Some of the systems I've built. Pick one to see how it works.",
+    spotlight: "Hold the button. Watch a booking run.",
+    projects: "Everything I've built so far",
+    contact: "Got something to automate?",
+  },
   story: [
     "I'm a Computer Science graduate with hands-on experience in workflow automation, database management and testing, from academic, internship and independent projects.",
     "I use AI tools such as Claude, ChatGPT and Cursor for coding, research and documentation, and I check their output for accuracy.",

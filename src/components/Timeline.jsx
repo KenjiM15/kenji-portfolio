@@ -1,8 +1,8 @@
-// A plain list for now. Scroll animation arrives in Stage 4.
-export default function Timeline({ items }) {
+// Your story, year by year. effects/TimelineLine.jsx draws the gold line as you scroll.
+export default function Timeline({ items, title }) {
   return (
     <section id="story">
-      <h2>Timeline</h2>
+      <h2>{title}</h2>
       <ol className="timeline">
         {items.map((item) => (
           <li key={item.title}>
