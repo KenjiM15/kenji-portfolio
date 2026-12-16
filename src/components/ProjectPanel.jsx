@@ -5,6 +5,7 @@ import FlowDiagram from "./FlowDiagram";
 import Gallery from "./Gallery";
 import MiniDemo from "./MiniDemo";
 import ProjectMeta from "./ProjectMeta";
+import SampleRun from "./SampleRun";
 
 // The shape of the card you clicked, written as "how much to cut off each side" of the screen.
 const cardShape = (card) => {
@@ -122,7 +123,11 @@ export default function ProjectPanel({ project, from, onClose }) {
         {project.flow.length > 0 && (
           <div>
             <h3>How it works</h3>
-            {project.demo ? (
+            {/* A sample record running through the steps if the project has one,
+                else the simpler click-through, else just the diagram. */}
+            {project.sample ? (
+              <SampleRun steps={project.flow} sample={project.sample} />
+            ) : project.demo ? (
               <MiniDemo steps={project.flow} />
             ) : (
               <FlowDiagram steps={project.flow} />

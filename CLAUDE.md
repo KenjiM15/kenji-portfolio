@@ -39,7 +39,9 @@ React + Vite · GSAP + ScrollTrigger · three.js (hero only, lazy, with static f
   `branch` (`{ from, when, step }`: a router route in the Spotlight canvas).
   Added 2026-12-16: `client` (who it was for, shown only inside the opened panel: Kenji wants
   generic titles in the list so viewers get curious) and `labels` (shown instead of the category;
-  filters still come from `category`, but a project also shows under a filter matching a label).
+  filters still come from `category`, but a project also shows under a filter matching a label),
+  and `sample` (`{ title, steps: [{ note, set }] }`, one entry per `flow` step: a made-up record
+  that `SampleRun.jsx` runs through the flow in the panel. Sample values only; Kenji checks the wording).
 - Section titles are statements, kept in `profile.titles`. Kenji approved the current wording.
 - `featured` → spotlight; all projects → filterable list. Filter tags come from `category` only.
 - `FlowDiagram` renders any project's `flow` list of steps.

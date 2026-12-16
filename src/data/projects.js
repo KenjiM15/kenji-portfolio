@@ -1,6 +1,9 @@
 // One object per project. To add a project, add an object. No layout edits needed.
 // independent: true gives a "View project" button; others show their details in the list.
 // flow: the steps in order. demo: true adds the click-through walkthrough.
+// sample (optional): a made-up record that runs through the flow in the project panel.
+//   One entry per flow step, in the same order: a note, and the fields it adds or changes on the card.
+//   Sample data only: never real names, numbers or results.
 // branch (optional): a second route out of one flow step, drawn like a Make.com router.
 // images: paths such as "/projects/wtg-1.png" (blur private data first).
 // cover (optional): the screenshot shown in the project list (next to the mouse on computers; not on phones).
@@ -54,6 +57,19 @@ export const projects = [
       "Staff email",
     ],
     branch: { from: "Conflict check", when: "If dates clash", step: "flagged by email" },
+    sample: {
+      title: "Sample booking",
+      steps: [
+        { note: "A guest books on the form.", set: { Guest: "Sample Guest", Type: "Unit with parking", Dates: "Dec 20 to 22", Status: "New" } },
+        { note: "The automation picks up the response and sends it down the route for its booking type.", set: { Status: "Received" } },
+        { note: "Saved to the sheet and pencilled into the calendar.", set: { Sheet: "Row added", Calendar: "Pending" } },
+        { note: "Dates are checked against other bookings. A clash would be flagged by email.", set: { Clash: "None" } },
+        { note: "Staff verify the payment in the mobile app.", set: { Payment: "Verified" } },
+        { note: "Both forms are generated, with the guest's e-signature.", set: { Documents: "Transient Form, Parking Letter" } },
+        { note: "The calendar event is confirmed.", set: { Calendar: "Confirmed", Status: "Confirmed" } },
+        { note: "Staff get an email with the documents.", set: { Email: "Sent to staff" } },
+      ],
+    },
     demo: true,
     featured: true,
   },
@@ -91,6 +107,18 @@ export const projects = [
       "Calendar event",
       "Personalised email reply",
     ],
+    sample: {
+      title: "Sample enquiry",
+      steps: [
+        { note: "A prospect fills in the enquiry form.", set: { Name: "Sample Lead", Website: "example.com", Asks: "A call on Tuesday" } },
+        { note: "The submission is saved to the sheet.", set: { Sheet: "Row added" } },
+        { note: "Links with and without https:// take different routes, so both work.", set: { Link: "Checked" } },
+        { note: "Browse AI reads the website. A second scenario starts when it finishes.", set: { Research: "Website summary saved" } },
+        { note: "The AI agent checks Google Calendar for free time.", set: { Tuesday: "Free" } },
+        { note: "It books a 30-minute Google Meet.", set: { Meeting: "30-minute Google Meet" } },
+        { note: "The reply refers to details from their website.", set: { Reply: "Sent" } },
+      ],
+    },
     demo: true,
     featured: false,
   },
@@ -124,6 +152,18 @@ export const projects = [
       "Make.com",
       "Telegram group",
     ],
+    sample: {
+      title: "Sample alarm",
+      steps: [
+        { note: "The inverter emails an alarm to one inbox.", set: { Inbox: "1 alarm email" } },
+        { note: "A timed script searches Gmail for the alarm phrase every minute.", set: { Found: "Within a minute" } },
+        { note: "Each email's ID is remembered, so an alarm is never sent twice.", set: { "Sent before": "No" } },
+        { note: "Plant name, alarm code, time and content are pulled out.", set: { Plant: "Sample Plant", Code: "Sample code", Time: "2:05 pm" } },
+        { note: "The fields go to Make through a webhook.", set: { Webhook: "Delivered" } },
+        { note: "Make builds the alert message.", set: { Message: "Ready" } },
+        { note: "A bot posts it to the group chat, so everyone sees it.", set: { Telegram: "Posted to the group" } },
+      ],
+    },
     demo: true,
     featured: false,
   },
@@ -166,6 +206,17 @@ export const projects = [
       "Marked present",
       "Photo and video upload",
     ],
+    sample: {
+      title: "Sample guest",
+      steps: [
+        { note: "Guest names are listed in a sheet.", set: { Guest: "Sample Guest", Section: "Sample section" } },
+        { note: "Each ticket gets its own ID and QR code.", set: { Ticket: "ID and QR code" } },
+        { note: "Organizers send the ticket to the guest.", set: { Sent: "Yes" } },
+        { note: "A phone scanner reads the QR code. A used ticket would be flagged.", set: { Scan: "Valid, first use" } },
+        { note: "Attendance is marked and the live dashboard updates.", set: { Attendance: "Present" } },
+        { note: "The guest uploads photos through a QR page, and can remove their own.", set: { Photos: "Saved to Google Drive" } },
+      ],
+    },
     demo: true,
     featured: false,
   },
@@ -210,6 +261,17 @@ export const projects = [
       "Delivery and truck lists",
       "Monthly report",
     ],
+    sample: {
+      title: "Sample store count",
+      steps: [
+        { note: "An agent counts the store's stock on a phone.", set: { Store: "Sample Store", Product: "Sample bread", "On shelf": "8" } },
+        { note: "Tomorrow's delivery comes from the store's maximum level and reorder point.", set: { Deliver: "12 tomorrow" } },
+        { note: "Today's counts go into the day's spreadsheet, in a monthly folder.", set: { Sheet: "Today's file" } },
+        { note: "At cutoff, an email says what to deliver.", set: { Email: "Sent at cutoff" } },
+        { note: "The order lands on the delivery and truck lists.", set: { Truck: "On the list" } },
+        { note: "Each month, products and stores are ranked by how much was bought.", set: { Report: "In the monthly ranking" } },
+      ],
+    },
     demo: true,
     featured: false,
   },
