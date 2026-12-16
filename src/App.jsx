@@ -11,6 +11,7 @@ import Chapters from "./effects/Chapters";
 import Cursor from "./effects/Cursor";
 import GoldField from "./effects/GoldField";
 import HeroDepth from "./effects/HeroDepth";
+import Intro from "./effects/Intro";
 import MagneticButtons from "./effects/MagneticButtons";
 import PageSlide from "./effects/PageSlide";
 import RowPreview from "./effects/RowPreview";
@@ -24,6 +25,7 @@ import WordLight from "./effects/WordLight";
 export default function App() {
   return (
     <>
+      {effects.intro && <Intro />}
       {effects.particles && <GoldField />}
       {effects.miniNav && <MiniNav name={profile.name} />}
       <Hero profile={profile} />

@@ -1363,6 +1363,52 @@ body:has(.panel[open]) {
   background: none;
 }
 
+/* ---------- First-visit intro (effects/Intro.jsx) ---------- */
+html:has(.intro) {
+  overflow: hidden; /* no scrolling underneath while it plays */
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9; /* above the page and menu, below the cursor ring */
+  overflow: hidden;
+  background: var(--black);
+  touch-action: none;
+}
+
+.intro-dot {
+  position: absolute;
+  top: calc(40% - 0.9rem);
+  left: calc(50% - 0.9rem);
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--gold);
+  transform-origin: 50% 100%; /* squashes against the floor */
+}
+
+.intro-line {
+  position: absolute;
+  top: calc(40% + 1.6rem);
+  bottom: 0;
+  left: calc(50% - 3px);
+  border-left: 6px dotted var(--gold);
+}
+
+.intro-curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+}
+
+.intro-skip {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1; /* stays on top of the curtain */
+}
+
 /* While effects/SmoothScroll.jsx is gliding, the browser's own smoothing must stay out of the way. */
 html.lenis {
   scroll-behavior: auto;

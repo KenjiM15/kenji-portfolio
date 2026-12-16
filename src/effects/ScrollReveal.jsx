@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { calmMotionOk, gsap } from "./gsapSetup";
+import { introDone } from "./introState";
 
 // Draws nothing itself. It only adds animation to what is already on the page.
 export default function ScrollReveal() {
@@ -9,20 +10,27 @@ export default function ScrollReveal() {
     mm.add(calmMotionOk, () => {
       // Title screen: each letter rises out of the mask, arriving a little stretched,
       // then settles (squash and stretch, follow-through). The details follow.
-      gsap.from(".hero-name .letter", {
+      // Both wait, hidden, until the intro lifts (no wait if there is no intro).
+      const letters = gsap.from(".hero-name .letter", {
+        paused: true,
         yPercent: 110,
         scaleY: 1.35,
         duration: 1.1,
         ease: "elastic.out(1, 0.55)",
         stagger: 0.06,
       });
-      gsap.from(".hero-top > *", {
+      const details = gsap.from(".hero-top > *", {
+        paused: true,
         y: 48,
         autoAlpha: 0,
         duration: 0.9,
         delay: 0.25,
         ease: "expo.out",
         stagger: 0.09,
+      });
+      introDone.then(() => {
+        letters.play();
+        details.play();
       });
 
       // Headings: slide up from behind an invisible edge.
