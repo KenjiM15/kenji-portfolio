@@ -21,9 +21,12 @@ import SmoothScroll from "./effects/SmoothScroll";
 import Spine from "./effects/Spine";
 import { effects } from "./effects/settings";
 import WordLight from "./effects/WordLight";
+import useJumpToHash from "./useJumpToHash";
 
 // App only decides the order of the sections and what data each one gets.
 export default function App() {
+  useJumpToHash(); // links like /#contact open at that section
+
   return (
     <>
       {effects.intro && <Intro name={profile.name} />}
