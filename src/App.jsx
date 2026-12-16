@@ -17,7 +17,6 @@ import RowPreview from "./effects/RowPreview";
 import ScrollReveal from "./effects/ScrollReveal";
 import Spine from "./effects/Spine";
 import { effects } from "./effects/settings";
-import TimelineLine from "./effects/TimelineLine";
 import WordLight from "./effects/WordLight";
 
 // App only decides the order of the sections and what data each one gets.
@@ -37,7 +36,6 @@ export default function App() {
       {effects.reveals && <ScrollReveal />}
       {effects.words && <WordLight />}
       {effects.pageSlide && <PageSlide />}
-      {effects.timeline && <TimelineLine />}
       {effects.magnetic && <MagneticButtons />}
       {effects.cursor && <Cursor />}
       {effects.heroDepth && <HeroDepth />}

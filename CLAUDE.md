@@ -118,11 +118,10 @@ Design doc: `docs/superpowers/specs/2026-12-15-portfolio-redesign-design.md`.
 4. `Chapters.jsx`: gold chapter grows from a pill and lights "Bookings. Alarms. Tickets. Stock
    counts." word by word (each word opens its project); gold specks rest (and stop drawing) over the
    black middle of the page, shown on the title screen and at Contact.
-5. Timeline as a Make run history, newest first, status pills by `type` (`TimelineLine.jsx` logs each
-   row as it scrolls in; rows use `data-type`, not class names, to avoid clashing with `.project`);
-   `sendDot.js` flies a gold dot from Send into an envelope.
+5. Timeline newest first, year and text only (Kenji had the status pills and check marks removed,
+   along with their `TimelineLine.jsx` animation); `sendDot.js` flies a gold dot from Send into an envelope.
 Switches for these: `heroDepth`, `spine`, `rowPreview`, `chapters`, `sendDot` (plus the existing
-`holdDemo` and `timeline`). Final checks (phone, Lighthouse, real Formspree test) wait for Kenji.
+`holdDemo`). Final checks (phone, Lighthouse, real Formspree test) wait for Kenji.
 
 ## Motion upgrade plan (after uijonah research)
 A gold field everywhere · B entrances (mask reveal, word-by-word text, sections slide over hero) ·

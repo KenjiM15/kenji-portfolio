@@ -258,55 +258,12 @@ main.slides::before {
 
 .timeline li {
   display: grid;
-  grid-template-columns: auto 6rem 1fr;
+  grid-template-columns: 6rem 1fr;
   align-items: baseline;
   gap: 0.5rem 1.5rem;
   padding: 1.4rem 1.75rem;
   border-radius: 1.5rem;
   background: var(--surface);
-}
-
-/* The status mark, like the "Success" check in Make's history (a check only, no label). */
-.run-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  padding: 0.35rem;
-  border-radius: var(--round);
-  background: var(--gold);
-  color: var(--black);
-  transition:
-    background-color 0.3s,
-    color 0.3s;
-}
-
-.run-pill svg {
-  width: 1.3rem;
-  height: 1.3rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* The turning point stands out: outlined instead of filled. */
-.timeline [data-type="turning-point"] .run-pill {
-  background: none;
-  outline: 2px solid var(--gold);
-  outline-offset: -2px;
-  color: var(--gold);
-}
-
-/* Before a row is logged (effects/TimelineLine.jsx): a grey pill with an empty circle. */
-.timeline li.waiting .run-pill {
-  background: var(--black);
-  outline: none;
-  color: var(--muted);
-}
-
-.timeline li.waiting .run-pill path {
-  opacity: 0;
 }
 
 .timeline .year {
@@ -1245,13 +1202,9 @@ html {
   }
 
   .timeline li {
-    grid-template-columns: auto 1fr;
-    gap: 0.75rem 1rem;
+    grid-template-columns: 1fr; /* what happened goes under the year */
+    gap: 0.35rem;
     padding: 1.2rem 1.25rem;
-  }
-
-  .timeline li > div {
-    grid-column: 1 / -1; /* what happened goes under the pill and the year */
   }
 
   .spotlight-intro {

@@ -3,7 +3,6 @@ export const effects = {
   reveals: true, // name and headings rise from a mask, cards rise into view
   words: true, // the About text lights up word by word
   pageSlide: true, // the page slides over the title screen
-  timeline: true, // timeline rows are "logged" one by one as you scroll
   magnetic: true, // buttons lean towards the mouse
   cursor: true, // gold ring follows the mouse
   holdDemo: true, // "Hold to run" simulation in the Spotlight
