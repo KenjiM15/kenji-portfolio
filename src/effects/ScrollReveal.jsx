@@ -57,6 +57,8 @@ export default function ScrollReveal() {
           autoAlpha: 0,
           duration: 0.8,
           ease: "expo.out",
+          // Remove the leftover transform afterwards: it would stop the Spotlight's run from pinning.
+          clearProps: "transform",
           scrollTrigger: { trigger: element, start: "top 88%", once: true },
         });
       });
