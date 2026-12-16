@@ -39,11 +39,12 @@ React + Vite · GSAP + ScrollTrigger · three.js (hero only, lazy, with static f
   `branch` (`{ from, when, step }`: a router route in the Spotlight canvas).
   Added 2026-12-16: `client` (who it was for, shown only inside the opened panel: Kenji wants
   generic titles in the list so viewers get curious) and `labels` (shown instead of the category;
-  filters still come from `category`, but a project also shows under a filter matching a label),
+  labels also become filter buttons, and a project shows under any filter matching a label),
   and `sample` (`{ title, steps: [{ note, set }] }`, one entry per `flow` step: a made-up record
   that `SampleRun.jsx` runs through the flow in the panel. Sample values only; Kenji checks the wording).
 - Section titles are statements, kept in `profile.titles`. Kenji approved the current wording.
-- `featured` → spotlight; all projects → filterable list. Filter tags come from `category` only.
+- `featured` → spotlight; all projects → filterable list. Filter tags come from `category`, plus any
+  `labels` value that isn't a category (Kenji asked for a "Thesis" filter, 2026-12-16).
 - `FlowDiagram` renders any project's `flow` list of steps.
 
 ## Decided with Kenji in Claude Code
@@ -105,7 +106,7 @@ project's `flow`. A simulation, and the page must keep saying so.
 Polish (Stage D): panel grows from and shrinks into its card (`ProjectPanel.jsx`), dimmed
 backdrop, rubber-band screenshot strip (`Gallery.jsx`). (The ripple on send was replaced in redesign stage 5.)
 
-Ease of use (Stage E): category-only filters, targets at least 44px, `MiniNav.jsx` (top on
+Ease of use (Stage E): few filter chips, targets at least 44px, `MiniNav.jsx` (top on
 desktop, bottom on phones), press feedback on buttons.
 
 ## Redesign: the scenario spine (2026-12-15, all five stages shipped)

@@ -9,8 +9,8 @@
 // cover (optional): the screenshot shown in the project list (next to the mouse on computers; not on phones).
 // word (optional): one word for the big gold line ("Bookings. Alarms. ..."). It opens the project.
 // client (optional): who it was for. Shown only inside the opened project, so the title stays generic.
-// labels (optional): shown instead of the category, e.g. ["Academic", "Game"]. Filters still use category,
-//   and a project also appears under a filter that matches one of its labels.
+// labels (optional): shown instead of the category, e.g. ["Academic", "Game"]. A label that is not a category
+//   (like "Thesis") gets its own filter button, and a project shows under any filter matching a label.
 export const projects = [
   {
     id: "wtg-booking",

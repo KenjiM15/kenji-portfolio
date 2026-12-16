@@ -16,8 +16,12 @@ export default function Projects({ items, titles }) {
   const featured = items.filter((project) => project.featured);
   const worded = items.filter((project) => project.word); // the big gold line
 
-  // Filter buttons build themselves: "All" plus every category. Few choices, quick to pick.
-  const tags = ["All", ...new Set(items.map((project) => project.category))];
+  // Filter buttons build themselves: "All", every category, then any extra label (like "Thesis").
+  // A Set keeps each name once, so "Academic" isn't repeated.
+  const tags = [
+    "All",
+    ...new Set([...items.map((project) => project.category), ...items.flatMap((project) => project.labels ?? [])]),
+  ];
 
   // A project shows under its category, and under any of its labels (Finger Quest is a Game and Academic).
   const visible = items.filter(
