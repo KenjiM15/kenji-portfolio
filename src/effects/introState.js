@@ -13,12 +13,11 @@ export const willPlayIntro =
   effects.intro && window.matchMedia(calmMotionOk).matches && (!window.location.hash || reloaded);
 
 let done;
-// Resolves when the intro ends, or straight away if there is none.
-// Resolves with "landed" when the intro's name landed on the title screen's name: that name
-// should then simply appear instead of rising.
+// Resolves when the intro's gold starts fading into the title screen (or when it is skipped),
+// or straight away if there is none.
 export const introDone = new Promise((resolve) => {
   done = resolve;
   if (!willPlayIntro) resolve();
 });
 
-export const finishIntro = (how) => done(how);
+export const finishIntro = () => done();

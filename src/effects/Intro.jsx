@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "./gsapSetup";
 import { finishIntro, willPlayIntro } from "./introState";
 
-// The intro, about 2.7 seconds, on every load:
-// 1. a gold dot drops and lands (squash and stretch),
-// 2. it splits into one dot per letter, joined by a dotted link, like a small scenario,
-// 3. each dot pops into a letter of the name,
-// 4. the name grows and lands exactly on the big name of the title screen, as the black fades away.
+// The steps of the little scenario the intro runs. Wording is Kenji's call.
+const steps = (name) => ["Visitor arrives", `Load ${name}'s work`, "Show portfolio"];
+
+// The intro, about 2.7 seconds, on every load. A tiny Make-style scenario runs:
+// 1. three round modules pop in, joined by dotted arcs,
+// 2. a gold dot runs from module to module, lighting each one and turning its link solid,
+// 3. the last module bursts open until the whole screen is gold,
+// 4. the gold fades into the title screen while the real name rises (no copy of the name here).
 // Skip, or any click, tap, key or scroll, ends it at once.
 export default function Intro({ name }) {
   const [show, setShow] = useState(willPlayIntro);
@@ -15,78 +18,108 @@ export default function Intro({ name }) {
 
   useEffect(() => {
     if (!show) return;
-    // A reload starts at the top, where the title screen's name is. Drop any #section from
-    // the address too, so the page doesn't then jump away from the title screen.
+    // A reload starts at the top, where the title screen is. Drop any #section from the
+    // address too, so the page doesn't then jump away from the title screen.
     history.scrollRestoration = "manual";
     if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
     window.scrollTo(0, 0);
 
     let finished = false;
-    const end = (how) => {
+    const end = () => {
       if (finished) return;
       finished = true;
-      finishIntro(how);
+      finishIntro();
       setShow(false);
     };
-    const skip = () => end();
-    skipRef.current = skip;
+    skipRef.current = end;
 
     const context = gsap.context(() => {
-      const cells = gsap.utils.toArray(".intro-cell");
-      const dots = gsap.utils.toArray(".intro-dot");
-      const letters = gsap.utils.toArray(".intro-letter");
-      const row = document.querySelector(".intro-name");
-      const target = document.querySelector(".hero-name");
-      const textColor = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+      const box = boxRef.current;
+      const modules = gsap.utils.toArray(".intro-module");
+      const labels = gsap.utils.toArray(".intro-label");
+      const links = gsap.utils.toArray(".intro-link");
+      const trails = gsap.utils.toArray(".intro-trail");
+      const dot = box.querySelector(".intro-dot");
+      const burst = box.querySelector(".intro-burst");
+      const gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim();
 
-      // Where each dot has to start so they all sit together over the middle letter.
-      const centre = (cell) => cell.offsetLeft + cell.offsetWidth / 2;
-      const middle = centre(cells[Math.floor(cells.length / 2)]);
-      gsap.set(dots, { x: (i) => middle - centre(cells[i]) });
+      // Where each module's middle is on screen.
+      const centres = modules.map((module) => {
+        const r = module.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      });
+
+      // An arched link between two modules, like the links in a Make scenario.
+      [...links, ...trails].forEach((path, index) => {
+        const a = centres[index % links.length];
+        const b = centres[(index % links.length) + 1];
+        const lift = (b.x - a.x) * 0.3;
+        path.setAttribute("d", `M ${a.x} ${a.y} C ${a.x + lift} ${a.y - lift}, ${b.x - lift} ${b.y - lift}, ${b.x} ${b.y}`);
+      });
+
+      // Light a module: it fills with gold and bounces.
+      const light = (index) =>
+        gsap
+          .timeline()
+          .to(modules[index], { backgroundColor: gold, duration: 0.12 })
+          .fromTo(modules[index], { scale: 1.3 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.4)" }, "<");
+
+      // The dot runs along a link; the part it has passed turns solid gold.
+      const run = (index) => {
+        const path = links[index];
+        const length = path.getTotalLength();
+        const along = { p: 0 };
+        return gsap.to(along, {
+          p: 1,
+          duration: 0.42,
+          ease: "power1.inOut",
+          onUpdate: () => {
+            const point = path.getPointAtLength(along.p * length);
+            gsap.set(dot, { attr: { cx: point.x, cy: point.y } });
+            trails[index].style.strokeDashoffset = 1 - along.p;
+          },
+        });
+      };
+
+      // The last module grows until gold covers the whole screen.
+      const last = centres[centres.length - 1];
+      const cover = Math.hypot(Math.max(last.x, innerWidth - last.x), Math.max(last.y, innerHeight - last.y));
+      const radius = modules[modules.length - 1].offsetWidth / 2;
 
       gsap
-        .timeline({ onComplete: () => end("landed") })
-        // 1. One dot (all of them, stacked) falls fast, stretched; lands flat; springs back round.
-        .from(dots, { y: "-60vh", scaleY: 1.8, scaleX: 0.7, duration: 0.4, ease: "power2.in" })
-        .to(dots, { scaleY: 0.55, scaleX: 1.5, duration: 0.08 })
-        .to(dots, { scaleY: 1, scaleX: 1, duration: 0.22, ease: "back.out(3)" })
-        // 2. It splits: each dot slides to its letter while the dotted link draws outwards.
-        .to(dots, { x: 0, duration: 0.5, ease: "back.out(1.4)" }, "+=0.05")
+        .timeline({ onComplete: end })
+        // 1. Modules pop in, labels and links follow.
+        .from(modules, { scale: 0, duration: 0.4, ease: "back.out(2.2)", stagger: 0.1 })
+        .from(labels, { autoAlpha: 0, y: 12, duration: 0.35, ease: "power2.out", stagger: 0.1 }, "<0.1")
+        .from(links, { autoAlpha: 0, duration: 0.3 }, "<0.1")
+        // 2. The run: trigger fires, the dot travels, each module lights as it arrives.
+        .add(light(0), "+=0.05")
+        .set(dot, { autoAlpha: 1, attr: { cx: centres[0].x, cy: centres[0].y } }, "<")
+        .add(run(0), "<0.1")
+        .add(light(1))
+        .add(run(1), "<0.1")
+        .add(light(2))
+        .set(dot, { autoAlpha: 0 }, "<")
+        // 3. The burst.
+        .set(burst, { autoAlpha: 1 }, "<0.15")
         .fromTo(
-          ".intro-link",
-          { clipPath: "inset(0% 50% 0% 50%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power2.out" },
+          burst,
+          { clipPath: `circle(${radius}px at ${last.x}px ${last.y}px)` },
+          { clipPath: `circle(${cover}px at ${last.x}px ${last.y}px)`, duration: 0.55, ease: "power3.in" },
           "<",
         )
-        // 3. Each dot pops into its letter.
-        .to(dots, { scale: 0, duration: 0.2, ease: "power2.in", stagger: 0.08 }, "+=0.05")
-        .from(letters, { scale: 0, yPercent: 30, duration: 0.45, ease: "back.out(2.2)", stagger: 0.08 }, "<0.12")
-        .to(".intro-link", { autoAlpha: 0, duration: 0.3 }, "<0.2")
-        // 4. The name grows onto the title screen's name, and the black fades to show the page.
-        // It grows its real font size (not a zoom), so its letters end up laid out exactly like
-        // the big name's. First pin it where it is, in pixels, so it can travel from there.
-        .add(() => {
-          const here = row.getBoundingClientRect();
-          gsap.set(row, { left: here.left, top: here.top, margin: 0 });
-        }, "+=0.15")
-        .to(row, {
-          left: () => target.getBoundingClientRect().left,
-          top: () => target.getBoundingClientRect().top,
-          fontSize: () => getComputedStyle(target).fontSize,
-          color: textColor,
-          duration: 0.75,
-          ease: "power3.inOut",
-        })
-        .to(boxRef.current, { backgroundColor: "rgba(0, 0, 0, 0)", duration: 0.6, ease: "power2.inOut" }, "<0.1");
+        // 4. The name starts rising, and the gold fades into the title screen behind it.
+        .add(() => finishIntro())
+        .to(box, { autoAlpha: 0, duration: 0.5, ease: "power1.inOut" });
     }, boxRef);
 
-    window.addEventListener("keydown", skip);
-    window.addEventListener("wheel", skip, { passive: true });
+    window.addEventListener("keydown", end);
+    window.addEventListener("wheel", end, { passive: true });
 
     return () => {
       context.revert();
-      window.removeEventListener("keydown", skip);
-      window.removeEventListener("wheel", skip);
+      window.removeEventListener("keydown", end);
+      window.removeEventListener("wheel", end);
     };
   }, [show]);
 
@@ -95,15 +128,24 @@ export default function Intro({ name }) {
   return (
     // A click or tap anywhere lands on this box, so it can't fall through to a link underneath.
     <div className="intro" ref={boxRef} onClick={() => skipRef.current?.()}>
-      <div className="intro-name" aria-hidden="true">
-        <span className="intro-link" />
-        {[...name].map((letter, index) => (
-          <span className="intro-cell" key={index}>
-            <span className="intro-dot" />
-            <span className="intro-letter">{letter}</span>
-          </span>
+      <svg className="intro-links" aria-hidden="true" focusable="false">
+        {[0, 1].map((index) => (
+          <g key={index}>
+            <path className="intro-link" />
+            <path className="intro-trail" pathLength="1" />
+          </g>
         ))}
-      </div>
+        <circle className="intro-dot" r="9" />
+      </svg>
+      <ol className="intro-flow" aria-hidden="true">
+        {steps(name).map((step) => (
+          <li key={step}>
+            <span className="intro-module" />
+            <span className="intro-label">{step}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="intro-burst" />
       <button type="button" className="button quiet intro-skip">
         Skip
       </button>
