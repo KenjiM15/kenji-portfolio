@@ -7,12 +7,16 @@ import ScenarioCanvas from "./ScenarioCanvas";
 const SECONDS_TO_RUN = 2.8; // how long you hold to reach the last step
 const SECONDS_TO_DRAIN = 0.6; // how fast it empties if you let go early
 
-// Scrolling plays the run on computers: the scenario stays pinned while you scroll this far.
+// Scrolling plays the run too. On computers the scenario stays pinned while you scroll this far.
 const SCROLL_LENGTH = "+=120%"; // 1.2 screens
 const SCROLL_RUN = `(min-width: 761px) and (min-height: 600px) and (pointer: fine) and ${calmMotionOk}`;
+// On phones the steps are a tall column, so nothing is pinned: each step lights as it scrolls
+// past this line (65% of the way down the screen).
+const PHONE_RUN = `(max-width: 760px) and ${calmMotionOk}`;
+const PHONE_LINE = "65%";
 
 // A simulation of an automation running. Nothing is really sent anywhere.
-// Two ways to play it: hold the button, or (on computers) scroll past it.
+// Two ways to play it: hold the button, or scroll past it.
 export default function HoldToRun({ steps, branch }) {
   const [progress, setProgress] = useState(0); // the button's run: 0 = not started, 1 = finished
   const [mode, setMode] = useState("idle"); // "idle", "hold" or "auto" (plays by itself)
@@ -68,17 +72,14 @@ export default function HoldToRun({ steps, branch }) {
     handBack.current = done || (!running && progress === 0);
   }, [running, progress, done]);
 
-  // Scroll-to-run: pin the scenario in the middle of the screen and play it as you scroll.
+  // Scroll-to-run: play the scenario as you scroll (pinned on computers, not on phones).
   useEffect(() => {
     if (!effects.scrollRun) return;
     const mm = gsap.matchMedia();
-    mm.add(SCROLL_RUN, () => {
+    const follow = (options) => {
       setScrollable(true);
       const trigger = ScrollTrigger.create({
-        trigger: runRef.current,
-        start: "center center",
-        end: SCROLL_LENGTH,
-        pin: true,
+        ...options,
         onUpdate: (self) => {
           setScrolled(self.progress);
           if (handBack.current) {
@@ -91,7 +92,17 @@ export default function HoldToRun({ steps, branch }) {
         trigger.kill();
         setScrollable(false);
       };
-    });
+    };
+    mm.add(SCROLL_RUN, () =>
+      follow({ trigger: runRef.current, start: "center center", end: SCROLL_LENGTH, pin: true }),
+    );
+    mm.add(PHONE_RUN, () =>
+      follow({
+        trigger: runRef.current.querySelector("ol"), // just the steps, not the button
+        start: `top ${PHONE_LINE}`,
+        end: `bottom ${PHONE_LINE}`,
+      }),
+    );
     return () => mm.revert();
   }, []);
 

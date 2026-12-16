@@ -7,7 +7,7 @@ export const effects = {
   pageSlide: true, // the page slides over the title screen
   magnetic: true, // buttons lean towards the mouse
   cursor: true, // gold ring follows the mouse
-  scrollRun: true, // on computers, scrolling past the Spotlight plays its run (needs holdDemo)
+  scrollRun: true, // scrolling past the Spotlight plays its run: pinned on computers, not on phones (needs holdDemo)
   holdDemo: true, // "Hold to run" simulation in the Spotlight
   panelGrow: true, // a project panel grows out of the card you clicked
   miniNav: true, // small menu that stays on screen after the title
