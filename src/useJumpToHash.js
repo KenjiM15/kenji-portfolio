@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { willPlayIntro } from "./effects/introState";
 
 // Opening a link like ".../#contact" should land on Contact.
 // The browser tries this itself, but too early: React hasn't drawn the page yet, and the
@@ -7,7 +8,7 @@ import { useEffect } from "react";
 export default function useJumpToHash() {
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id) return;
+    if (!id || willPlayIntro) return; // the intro plays instead and starts at the top
 
     let cancelled = false;
     // Never mind if the visitor already started scrolling.

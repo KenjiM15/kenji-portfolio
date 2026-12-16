@@ -15,8 +15,10 @@ export default function Intro({ name }) {
 
   useEffect(() => {
     if (!show) return;
-    // A reload starts at the top, where the title screen's name is.
+    // A reload starts at the top, where the title screen's name is. Drop any #section from
+    // the address too, so the page doesn't then jump away from the title screen.
     history.scrollRestoration = "manual";
+    if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
     window.scrollTo(0, 0);
 
     let finished = false;
