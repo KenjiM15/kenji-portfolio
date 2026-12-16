@@ -201,7 +201,9 @@ main,
   z-index: 2;
   margin: 0;
   overflow: hidden;
-  padding-top: 0.06em;
+  /* Room for the parts of letters that reach past their box (the dot of the "i", the tail of
+     the "j"), so the mask doesn't cut them off. */
+  padding: 0.06em 0.06em 0.2em 0;
   color: var(--text);
   font-size: 18vw; /* replaced by Hero.jsx once measured */
   line-height: 0.92;
@@ -256,7 +258,7 @@ main.slides::before {
 
 .timeline li {
   display: grid;
-  grid-template-columns: 10.5rem 6rem 1fr;
+  grid-template-columns: auto 6rem 1fr;
   align-items: baseline;
   gap: 0.5rem 1.5rem;
   padding: 1.4rem 1.75rem;
@@ -264,27 +266,23 @@ main.slides::before {
   background: var(--surface);
 }
 
-/* The status pill, like the "Success" label in Make's history. */
+/* The status mark, like the "Success" check in Make's history (a check only, no label). */
 .run-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
   justify-self: start;
-  padding: 0.35rem 0.85rem 0.35rem 0.55rem;
+  padding: 0.35rem;
   border-radius: var(--round);
   background: var(--gold);
   color: var(--black);
-  font-size: 0.9rem;
-  font-weight: 600;
-  white-space: nowrap;
   transition:
     background-color 0.3s,
     color 0.3s;
 }
 
 .run-pill svg {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1.3rem;
+  height: 1.3rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.2;
@@ -775,13 +773,14 @@ button.button {
   scale: 0.98;
 }
 
-/* The screenshot in the row: only on phones, touch screens and with reduced motion.
-   Elsewhere effects/RowPreview.jsx shows it next to the mouse instead. */
+/* The screenshot in the row: only on computers that ask for less motion.
+   With a mouse, effects/RowPreview.jsx shows it next to the cursor instead.
+   Phones and touch screens show no screenshot in the list: it appears when the project opens. */
 .row-thumb {
   display: none;
 }
 
-@media (hover: none), (max-width: 760px), (prefers-reduced-motion: reduce) {
+@media (hover: hover) and (min-width: 761px) and (prefers-reduced-motion: reduce) {
   .row-thumb {
     display: block;
     grid-column: 1 / -1;

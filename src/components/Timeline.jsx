@@ -1,12 +1,5 @@
 // Your story, shown like the run history of a Make.com scenario: newest run first,
-// each with a status pill. effects/TimelineLine.jsx "logs" each row as it scrolls into view.
-const labels = {
-  school: "Study",
-  work: "Work",
-  project: "Projects",
-  "turning-point": "Turning point",
-};
-
+// each with a check mark. effects/TimelineLine.jsx "logs" each row as it scrolls into view.
 export default function Timeline({ items, title }) {
   const newestFirst = [...items].reverse(); // a copy: reverse() would change the data itself
 
@@ -16,12 +9,11 @@ export default function Timeline({ items, title }) {
       <ol className="timeline" reversed>
         {newestFirst.map((item) => (
           <li key={item.title} data-type={item.type}>
-            <span className="run-pill">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
+            <span className="run-pill" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="9" />
                 <path d="m7.5 12.5 3 3 6-6.5" />
               </svg>
-              {labels[item.type] ?? item.type}
             </span>
             <span className="year">{item.year}</span>
             <div>

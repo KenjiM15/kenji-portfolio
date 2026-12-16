@@ -4,7 +4,7 @@ import { calmMotionOk, gsap } from "./gsapSetup";
 
 // In the project list, a screenshot of the project follows the mouse while you hover over its row.
 // It lags a little behind, tilts in the direction you move and swings back (follow-through).
-// Only with a mouse and when motion is welcome; phones show a thumbnail in the row instead.
+// Only with a mouse and when motion is welcome; phones show no screenshot in the list.
 export default function RowPreview() {
   const boxRef = useRef(null);
   const imgRef = useRef(null);

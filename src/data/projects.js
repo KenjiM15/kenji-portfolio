@@ -3,7 +3,7 @@
 // flow: the steps in order. demo: true adds the click-through walkthrough.
 // branch (optional): a second route out of one flow step, drawn like a Make.com router.
 // images: paths such as "/projects/wtg-1.png" (blur private data first).
-// cover (optional): the screenshot shown in the project list (on hover, or as a thumbnail on phones).
+// cover (optional): the screenshot shown in the project list (next to the mouse on computers; not on phones).
 // word (optional): one word for the big gold line ("Bookings. Alarms. ..."). It opens the project.
 export const projects = [
   {
