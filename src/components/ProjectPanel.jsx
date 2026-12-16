@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { calmMotionOk, gsap } from "../effects/gsapSetup";
+import { pauseScroll, resumeScroll } from "../effects/scrollControl";
 import { effects } from "../effects/settings";
 import FlowDiagram from "./FlowDiagram";
 import Gallery from "./Gallery";
@@ -25,6 +26,12 @@ const shouldAnimate = () => effects.panelGrow && window.matchMedia(calmMotionOk)
 export default function ProjectPanel({ project, from, onClose }) {
   const dialog = useRef(null);
   const closing = useRef(false);
+
+  // The page behind must not glide while the panel is open.
+  useEffect(() => {
+    pauseScroll();
+    return resumeScroll;
+  }, []);
 
   // showModal() opens it on top of the page and keeps keyboard focus inside.
   useEffect(() => {
@@ -77,6 +84,7 @@ export default function ProjectPanel({ project, from, onClose }) {
     <dialog
       ref={dialog}
       className="panel"
+      data-lenis-prevent // the panel scrolls the normal way, on its own
       onCancel={close}
       onClose={onClose}
       aria-labelledby="panel-title"

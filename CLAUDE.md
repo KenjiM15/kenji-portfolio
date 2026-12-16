@@ -93,6 +93,9 @@ Check any replacement for personal data before committing it.
 ## Effects
 Each is a component in `src/effects/`, switched on or off in `src/effects/settings.js`.
 All are off under `prefers-reduced-motion`.
+Immersion plan (2026-12-16, one stage at a time): 1 smooth scrolling (`SmoothScroll.jsx`, Lenis,
+switch `smoothScroll`; `scrollControl.js` pauses it, used by the project panel) · 2 first-visit
+intro · 3 scroll-driven Spotlight run · 4 scroll stretch and local time.
 Gold field (Stage A of the motion upgrade): one fixed canvas behind the whole page
 (`GoldField.jsx` decides, `GoldParticles.jsx` draws). Layers: backdrop -1, field 0, photo and content 1.
 Phones get fewer specks; under 40 fps it halves the specks and resolution.

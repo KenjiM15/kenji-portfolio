@@ -15,6 +15,7 @@ import MagneticButtons from "./effects/MagneticButtons";
 import PageSlide from "./effects/PageSlide";
 import RowPreview from "./effects/RowPreview";
 import ScrollReveal from "./effects/ScrollReveal";
+import SmoothScroll from "./effects/SmoothScroll";
 import Spine from "./effects/Spine";
 import { effects } from "./effects/settings";
 import WordLight from "./effects/WordLight";
@@ -33,6 +34,7 @@ export default function App() {
       </main>
       <Contact links={profile.links} resume={profile.resume} formId={profile.formspreeId} title={profile.titles.contact} />
 
+      {effects.smoothScroll && <SmoothScroll />}
       {effects.reveals && <ScrollReveal />}
       {effects.words && <WordLight />}
       {effects.pageSlide && <PageSlide />}

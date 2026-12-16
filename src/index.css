@@ -1363,6 +1363,11 @@ body:has(.panel[open]) {
   background: none;
 }
 
+/* While effects/SmoothScroll.jsx is gliding, the browser's own smoothing must stay out of the way. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
 /* Jumping to a section must not leave its heading under the menu. */
 html {
   scroll-padding-top: 4rem;

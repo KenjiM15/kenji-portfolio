@@ -1,5 +1,6 @@
 // On/off switches. Set any one to false and the site still works.
 export const effects = {
+  smoothScroll: true, // the mouse wheel glides instead of jumping (Lenis)
   reveals: true, // name and headings rise from a mask, cards rise into view
   words: true, // the About text lights up word by word
   pageSlide: true, // the page slides over the title screen
