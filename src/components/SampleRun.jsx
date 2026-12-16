@@ -11,6 +11,16 @@ export default function SampleRun({ steps, sample }) {
   const [playing, setPlaying] = useState(false);
   const last = steps.length - 1;
   const cardRef = useRef(null);
+  const runRef = useRef(null);
+
+  // Starting a run glides the card to the top of the panel once, so the card can grow and
+  // every step's description stays on screen without the viewer scrolling.
+  const bringIntoView = () => {
+    const run = runRef.current;
+    if (!run || run.getBoundingClientRect().top < innerHeight * 0.3) return; // already high enough
+    const calm = matchMedia(calmMotionOk).matches;
+    run.scrollIntoView({ behavior: calm ? "smooth" : "auto", block: "start" });
+  };
 
   // Play: move on one step every few seconds, and stop at the end.
   useEffect(() => {
@@ -55,6 +65,7 @@ export default function SampleRun({ steps, sample }) {
   }, [active]);
 
   const play = () => {
+    bringIntoView();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setActive(last); // no animation: jump to the finished card
       return;
@@ -64,6 +75,7 @@ export default function SampleRun({ steps, sample }) {
   };
 
   const jump = (index) => {
+    bringIntoView();
     setPlaying(false);
     setActive(index);
   };
@@ -75,8 +87,8 @@ export default function SampleRun({ steps, sample }) {
     status = `Step ${active + 1} of ${steps.length}: ${steps[active]}`;
 
   return (
-    <div className="sample-run">
-      {/* The card and its controls stay in view while the steps scroll past. */}
+    <div className="sample-run" ref={runRef}>
+      {/* The card, its controls and what the current step does stay in view while the steps scroll past. */}
       <div className="sample-top">
         <div className="sample-card" ref={cardRef}>
           <p className="sample-title">
@@ -123,9 +135,11 @@ export default function SampleRun({ steps, sample }) {
                   : "Play"}
           </button>
           {/* aria-live: screen readers announce the text when it changes */}
-          <p className="sample-status" aria-live="polite">
-            {status}
-          </p>
+          <div className="sample-status" aria-live="polite">
+            <p>{status}</p>
+            {/* What the current step does, kept up here with the card so it never scrolls away. */}
+            {active >= 0 && !done && <p className="sample-note">{sample.steps[active].note}</p>}
+          </div>
         </div>
       </div>
 
@@ -144,9 +158,6 @@ export default function SampleRun({ steps, sample }) {
                 <span className="sample-ring" aria-hidden="true" />
                 <span className="sample-step-name">{name}</span>
               </button>
-              {state === "now" && (
-                <p className="sample-note">{sample.steps[index].note}</p>
-              )}
             </li>
           );
         })}

@@ -85,8 +85,9 @@ export default function ProjectPanel({ project, from, onClose }) {
       ref={dialog}
       className="panel"
       data-lenis-prevent // the panel scrolls the normal way, on its own
-      onCancel={close}
-      onClose={onClose}
+      // Only its own Esc and closing count, not those of the screenshot viewer inside it.
+      onCancel={(event) => event.target === event.currentTarget && close(event)}
+      onClose={(event) => event.target === event.currentTarget && onClose()}
       aria-labelledby="panel-title"
     >
       <form className="panel-bar" onSubmit={close}>
