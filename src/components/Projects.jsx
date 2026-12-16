@@ -39,8 +39,14 @@ export default function Projects({ items, titles }) {
       {worded.length > 0 && (
         // One gold chapter: the big line, then the Spotlight. Each word opens its project.
         <section className="chapter">
+          {/* The instruction comes first, so it is read before the words. */}
+          <p className="chapter-note">
+            {titles.chapter}{" "}
+            <span className="hint-click">{titles.chapterHint.click}</span>
+            <span className="hint-tap">{titles.chapterHint.tap}</span>
+          </p>
           <h2 className="chapter-line">
-            {worded.map((project) => (
+            {worded.map((project, index) => (
               <Fragment key={project.id}>
                 <button
                   type="button"
@@ -49,20 +55,23 @@ export default function Projects({ items, titles }) {
                   aria-label={`${project.word}: open ${project.title}`}
                 >
                   {project.word}.
-                  {/* Signs that this is a link: a small arrow, and on phones the project's name. */}
-                  <svg className="chapter-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 17 17 7M8 7h9v9" />
-                  </svg>
+                  {/* Signs that this is a link: a "Click me" tag on the first word, a small
+                      arrow on the others, and on phones the project's name. */}
+                  {index === 0 ? (
+                    <span className="chapter-tag" aria-hidden="true">
+                      <span className="hint-click">Click me</span>
+                      <span className="hint-tap">Tap me</span>
+                    </span>
+                  ) : (
+                    <svg className="chapter-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  )}
                   <span className="chapter-for" aria-hidden="true">{project.title}</span>
                 </button>{" "}
               </Fragment>
             ))}
           </h2>
-          <p className="chapter-note">
-            {titles.chapter}{" "}
-            <span className="hint-click">{titles.chapterHint.click}</span>
-            <span className="hint-tap">{titles.chapterHint.tap}</span>
-          </p>
         </section>
       )}
 

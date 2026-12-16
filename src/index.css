@@ -418,6 +418,23 @@ main.slides::before {
   translate: 0.06em -0.06em; /* nudges towards where it points */
 }
 
+/* "Click me" on the first word. inline-block keeps the word's underline off it. */
+.chapter-tag {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.5em 0.9em;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
 /* The project's name under its word: phones only (see the phone section). */
 .chapter-for {
   display: none;
