@@ -113,6 +113,9 @@ section,
   min-height: 100svh;
   padding-top: clamp(1.25rem, 3vw, 2.25rem);
   padding-bottom: 0;
+  /* The photo drifts with the mouse (HeroDepth.jsx). Without this it pokes out below the title
+     screen as a gold strip, because the page underneath is see-through. */
+  overflow: clip;
 }
 
 .hero-top {
