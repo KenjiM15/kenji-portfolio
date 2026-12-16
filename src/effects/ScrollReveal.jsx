@@ -28,8 +28,10 @@ export default function ScrollReveal() {
         ease: "expo.out",
         stagger: 0.09,
       });
-      introDone.then(() => {
-        letters.play();
+      introDone.then((how) => {
+        // The intro's name landed right on top of this one: show it in place, no rise.
+        if (how === "landed") letters.progress(1);
+        else letters.play();
         details.play();
       });
 

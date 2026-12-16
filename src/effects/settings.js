@@ -1,6 +1,6 @@
 // On/off switches. Set any one to false and the site still works.
 export const effects = {
-  intro: true, // short first-visit intro with a Skip button
+  intro: true, // short intro on every load (dots become the name), with a Skip button
   smoothScroll: true, // the mouse wheel glides instead of jumping (Lenis)
   reveals: true, // name and headings rise from a mask, cards rise into view
   words: true, // the About text lights up word by word

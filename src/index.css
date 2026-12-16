@@ -1377,29 +1377,54 @@ html:has(.intro) {
   touch-action: none;
 }
 
+/* The small name. Same font, spacing and padding as .hero-name, so when Intro.jsx scales it up
+   it lands exactly on top of the big name. */
+.intro-name {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -0.6em 0 0 -1.25em; /* roughly centred; the name is about 2.5em wide */
+  padding: 0.06em 0.06em 0.2em 0;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 13vw, 9rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  transform-origin: 0 0;
+}
+
+.intro-cell {
+  position: relative;
+  display: inline-block;
+}
+
+.intro-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+/* One dot per letter, sitting where the letter's middle is. */
 .intro-dot {
   position: absolute;
-  top: calc(40% - 0.9rem);
-  left: calc(50% - 0.9rem);
-  width: 1.8rem;
-  height: 1.8rem;
+  top: 50%;
+  left: 50%;
+  width: 0.2em;
+  height: 0.2em;
+  margin: -0.1em 0 0 -0.1em;
   border-radius: 50%;
   background: var(--gold);
   transform-origin: 50% 100%; /* squashes against the floor */
 }
 
-.intro-line {
+/* The dotted link between the dots, like the links in a scenario. */
+.intro-link {
   position: absolute;
-  top: calc(40% + 1.6rem);
-  bottom: 0;
-  left: calc(50% - 3px);
-  border-left: 6px dotted var(--gold);
-}
-
-.intro-curtain {
-  position: absolute;
-  inset: 0;
-  background: var(--gold);
+  top: calc(50% - 0.02em);
+  left: 0.25em;
+  right: 0.25em;
+  border-top: 0.05em dotted var(--gold);
 }
 
 .intro-skip {

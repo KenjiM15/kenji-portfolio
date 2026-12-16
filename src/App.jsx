@@ -26,7 +26,7 @@ import WordLight from "./effects/WordLight";
 export default function App() {
   return (
     <>
-      {effects.intro && <Intro />}
+      {effects.intro && <Intro name={profile.name} />}
       {effects.particles && <GoldField />}
       {effects.miniNav && <MiniNav name={profile.name} />}
       <Hero profile={profile} />

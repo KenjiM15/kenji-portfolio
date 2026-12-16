@@ -2,32 +2,17 @@
 import { calmMotionOk } from "./gsapSetup";
 import { effects } from "./settings";
 
-const KEY = "introSeen";
-
-const seenAlready = () => {
-  try {
-    return sessionStorage.getItem(KEY) === "yes";
-  } catch {
-    return false; // storage blocked: just play it
-  }
-};
-
-// Decided once, when the page loads. Not for links straight to a section (like #contact).
-export const willPlayIntro =
-  effects.intro && window.matchMedia(calmMotionOk).matches && !window.location.hash && !seenAlready();
+// Decided once, when the page loads: plays on every load, but not for links straight to a
+// section (like #contact), where the visitor wants that section right away.
+export const willPlayIntro = effects.intro && window.matchMedia(calmMotionOk).matches && !window.location.hash;
 
 let done;
-// Resolves when the intro starts to lift, or straight away if there is none.
+// Resolves when the intro ends, or straight away if there is none.
+// Resolves with "landed" when the intro's name landed on the title screen's name: that name
+// should then simply appear instead of rising.
 export const introDone = new Promise((resolve) => {
   done = resolve;
   if (!willPlayIntro) resolve();
 });
 
-export const finishIntro = () => {
-  try {
-    sessionStorage.setItem(KEY, "yes"); // once per browser tab session
-  } catch {
-    // storage blocked: it will play again next time, which is fine
-  }
-  done();
-};
+export const finishIntro = (how) => done(how);
