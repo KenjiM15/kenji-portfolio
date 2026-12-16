@@ -10,9 +10,12 @@ export const profile = {
   titles: {
     about: "The short version",
     story: "How I got here",
-    chapter: "Some of the systems I've built. Pick one to see how it works.",
+    chapter: "Some of the systems I've built.",
+    // The hint under the gold words: "click" with a mouse, "tap" on touch screens.
+    chapterHint: { click: "Click a word to open its project.", tap: "Tap a word to open its project." },
     spotlight: "Hold the button. Watch a booking run.",
     projects: "Everything I've built so far",
+    schoolProjects: "School and internship", // the break in the project list
     contact: "Got something to automate?",
   },
   story: [

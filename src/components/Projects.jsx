@@ -3,6 +3,7 @@ import { ScrollTrigger } from "../effects/gsapSetup";
 import { effects } from "../effects/settings";
 import FlowDiagram from "./FlowDiagram";
 import HoldToRun from "./HoldToRun";
+import ListBreak from "./ListBreak";
 import ProjectCard from "./ProjectCard";
 import ProjectMeta from "./ProjectMeta";
 import ProjectPanel from "./ProjectPanel";
@@ -44,11 +45,20 @@ export default function Projects({ items, titles }) {
                   aria-label={`${project.word}: open ${project.title}`}
                 >
                   {project.word}.
+                  {/* Signs that this is a link: a small arrow, and on phones the project's name. */}
+                  <svg className="chapter-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                  <span className="chapter-for" aria-hidden="true">{project.title}</span>
                 </button>{" "}
               </Fragment>
             ))}
           </h2>
-          <p className="chapter-note">{titles.chapter}</p>
+          <p className="chapter-note">
+            {titles.chapter}{" "}
+            <span className="hint-click">{titles.chapterHint.click}</span>
+            <span className="hint-tap">{titles.chapterHint.tap}</span>
+          </p>
         </section>
       )}
 
@@ -93,8 +103,14 @@ export default function Projects({ items, titles }) {
             </button>
           ))}
         </div>
-        {visible.map((project) => (
-          <ProjectCard key={project.id} project={project} onOpen={openPanel} />
+        {visible.map((project, index) => (
+          <Fragment key={project.id}>
+            {/* Where your own projects end and school ones begin (only when both are showing). */}
+            {!project.independent && visible[index - 1]?.independent && (
+              <ListBreak label={titles.schoolProjects} />
+            )}
+            <ProjectCard project={project} onOpen={openPanel} />
+          </Fragment>
         ))}
       </section>
 

@@ -383,16 +383,56 @@ main.slides::before {
   font: inherit;
   letter-spacing: inherit;
   text-align: left;
+  /* Always underlined with dots, like the links in the scenario, so it reads as clickable.
+     On hover it turns solid. */
   text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.08em;
-  transition: text-decoration-color 0.2s;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.1em;
 }
 
 .chapter-word:hover,
 .chapter-word:focus-visible {
-  text-decoration-color: currentColor;
+  text-decoration-style: solid;
+}
+
+/* The small arrow after each word: the usual sign for "this opens something". */
+.chapter-arrow {
+  width: 0.34em;
+  height: 0.34em;
+  margin-left: 0.04em;
+  vertical-align: 0.36em; /* level with the top of the letters */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+}
+
+.chapter-word:hover .chapter-arrow,
+.chapter-word:focus-visible .chapter-arrow {
+  translate: 0.06em -0.06em; /* nudges towards where it points */
+}
+
+/* The project's name under its word: phones only (see the phone section). */
+.chapter-for {
+  display: none;
+}
+
+/* "Click" with a mouse, "Tap" on touch screens. */
+.hint-tap {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint-click {
+    display: none;
+  }
+
+  .hint-tap {
+    display: inline;
+  }
 }
 
 .chapter-word:focus-visible {
@@ -686,7 +726,7 @@ button.button {
 .project-row {
   position: relative; /* the button's hit area below covers the whole row */
   display: grid;
-  grid-template-columns: 1fr 12rem auto;
+  grid-template-columns: 1fr 15rem auto; /* room for "Academic · Game · Thesis, 2025" on one line */
   align-items: center;
   gap: 0.75rem 2rem;
   margin-bottom: 3.5rem;
@@ -750,6 +790,40 @@ button.button {
   }
 }
 
+/* ---------- Break before the school projects (ListBreak.jsx) ----------
+   A ring and a dotted link, drawn like the line down the page (.spine). */
+.list-break {
+  margin: 5rem 0 3.5rem;
+}
+
+.list-break-line {
+  display: block;
+  width: 100%;
+  height: 26px;
+  overflow: visible;
+}
+
+.list-break-line circle {
+  fill: var(--black);
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+
+.list-break-line line {
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0 10; /* round dots, 10px apart, like the spine */
+}
+
+.list-break p {
+  margin: 1rem 0 0;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+}
+
 /* ---------- Hover preview (effects/RowPreview.jsx) ---------- */
 .row-preview {
   position: fixed;
@@ -777,6 +851,7 @@ button.button {
 
 .project-row .meta {
   color: var(--muted);
+  white-space: nowrap; /* "kind, year" stays on one line */
 }
 
 /* Details sit on their own line, under the title. */
@@ -1200,6 +1275,23 @@ html {
 
   .project-row h3 {
     font-size: 1.75rem;
+  }
+
+  /* Each gold word on its own line, with its project's name underneath. */
+  .chapter-word {
+    display: block;
+    margin-bottom: 0.3em;
+  }
+
+  .chapter-for {
+    display: inline-block; /* inline-block keeps the word's underline off this line */
+    width: 100%;
+    margin-top: 0.35rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
   }
 
   .contact,
