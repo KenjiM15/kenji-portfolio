@@ -54,7 +54,8 @@ export default function Projects({ items, titles }) {
                   onClick={(event) => openPanel(project, event.currentTarget)}
                   aria-label={`${project.word}: open ${project.title}`}
                 >
-                  {project.word}.
+                  {/* One string, so the dotted underline is drawn in one piece. */}
+                  {`${project.word}.`}
                   {/* Signs that this is a link: a "Click me" tag on the first word, a small
                       arrow on the others, and on phones the project's name. */}
                   {index === 0 ? (

@@ -238,8 +238,9 @@ main.slides::before {
   line-height: 1.2;
 }
 
-/* ---------- About: heading on one side, story on the other ---------- */
-.about {
+/* ---------- About and the timeline: heading on one side, text on the other ---------- */
+.about,
+#story {
   display: grid;
   grid-template-columns: 2fr 3fr;
   gap: 1rem 3rem;
@@ -253,7 +254,7 @@ main.slides::before {
 /* ---------- Timeline as a run history: status, year, what happened ---------- */
 .timeline {
   display: grid;
-  gap: 0.75rem;
+  gap: 2.5rem; /* space, not boxes, separates the entries */
   margin: 0;
   padding: 0;
   list-style: none;
@@ -264,9 +265,6 @@ main.slides::before {
   grid-template-columns: 6rem 1fr;
   align-items: baseline;
   gap: 0.5rem 1.5rem;
-  padding: 1.4rem 1.75rem;
-  border-radius: 1.5rem;
-  background: var(--surface);
 }
 
 .timeline .year {
@@ -359,9 +357,10 @@ main.slides::before {
   display: grid;
   align-content: center;
   gap: 2rem;
-  min-height: 100svh;
+  /* As tall as its words, not the whole screen: a full-screen chapter left an empty band of
+     gold between the words and the Spotlight below. */
   margin-top: var(--section-gap);
-  padding-bottom: var(--section-gap);
+  padding-top: var(--section-gap);
   background: var(--gold);
   color: var(--black);
 }
@@ -392,6 +391,7 @@ main.slides::before {
   text-decoration-style: dotted;
   text-decoration-thickness: 0.05em;
   text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none; /* no gap under letters that hang down, like "g" */
 }
 
 .chapter-word:hover,
@@ -1388,6 +1388,12 @@ html:has(.intro) {
   overflow: hidden; /* no scrolling underneath while it plays */
 }
 
+/* Keep the scrollbar's space even while the intro hides it, so the page doesn't shift sideways
+   when the intro ends (and the pinned booking run doesn't lock 8px off). */
+html {
+  scrollbar-gutter: stable;
+}
+
 .intro {
   position: fixed;
   inset: 0;
@@ -1541,6 +1547,7 @@ html {
   .contact,
   .hero,
   .about,
+  #story,
   .project {
     grid-template-columns: 1fr;
   }
@@ -1548,7 +1555,6 @@ html {
   .timeline li {
     grid-template-columns: 1fr; /* what happened goes under the year */
     gap: 0.35rem;
-    padding: 1.2rem 1.25rem;
   }
 
   .spotlight-intro {

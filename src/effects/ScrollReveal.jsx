@@ -50,18 +50,30 @@ export default function ScrollReveal() {
         );
       });
 
-      // Cards and timeline entries: rise into view.
-      gsap.utils.toArray(".timeline li, .spotlight .project").forEach((element) => {
+      // Timeline entries: rise into view.
+      gsap.utils.toArray(".timeline li").forEach((element) => {
         gsap.from(element, {
           y: 40,
           autoAlpha: 0,
           duration: 0.8,
           ease: "expo.out",
-          // Remove the leftover transform afterwards: it would stop the Spotlight's run from pinning.
           clearProps: "transform",
           scrollTrigger: { trigger: element, start: "top 88%", once: true },
         });
       });
+
+      // The Spotlight card only fades, and never gets a transform, not even an empty one:
+      // while a card has one, the run inside it (HoldToRun.jsx) can't stay pinned and slides
+      // away with the page, then jumps back.
+      const spotlight = document.querySelector(".spotlight .project");
+      if (spotlight) {
+        gsap.from(spotlight, {
+          autoAlpha: 0,
+          duration: 0.8,
+          ease: "expo.out",
+          scrollTrigger: { trigger: spotlight, start: "top 88%", once: true },
+        });
+      }
     });
 
     return () => mm.revert(); // cleanup: puts everything back

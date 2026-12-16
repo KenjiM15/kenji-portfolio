@@ -29,7 +29,8 @@ export default function Chapters() {
             opacity: 1,
             ease: "none",
             stagger: 0.5,
-            scrollTrigger: { trigger: chapter, start: "top 40%", end: "center 45%", scrub: true },
+            // All lit while the chapter is still arriving, so no word looks faded once you are on it.
+            scrollTrigger: { trigger: chapter, start: "top 65%", end: "top 25%", scrub: true },
           },
         );
       }

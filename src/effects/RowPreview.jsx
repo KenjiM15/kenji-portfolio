@@ -68,10 +68,19 @@ export default function RowPreview() {
 
       // While scrolling, the rows slide under a still mouse: hide, and once scrolling stops,
       // show the screenshot of whichever row is now under the mouse.
+      // Smooth scrolling ends with a slow creep of 1 or 2 pixels at a time. That creep doesn't
+      // count as scrolling: it neither hides the screenshot nor restarts the wait.
+      let lastY = scrollY;
+      let waiting = false; // a "show it again" is already on its way
       const onScroll = () => {
+        const step = Math.abs(scrollY - lastY);
+        lastY = scrollY;
+        if (step <= 2 && (visible || waiting)) return;
         hide();
         still?.kill();
+        waiting = true;
         still = gsap.delayedCall(0.15, () => {
+          waiting = false;
           if (!pointer) return;
           const row = document.elementFromPoint(pointer.x, pointer.y)?.closest(".project-row[data-cover]");
           if (!row) return;
