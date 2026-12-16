@@ -874,6 +874,22 @@ button.button {
   white-space: nowrap; /* "kind, year" stays on one line */
 }
 
+/* Tablets and small laptops: the title and description get the full width, and the year and
+   button go on a line under them, so long titles don't squeeze into a narrow column. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .project-row {
+    grid-template-columns: auto 1fr;
+  }
+
+  .project-row > div:first-of-type {
+    grid-column: 1 / -1; /* the title block (a hidden thumbnail may come before it) */
+  }
+
+  .project-row .row-button {
+    justify-self: start;
+  }
+}
+
 /* Details sit on their own line, under the title. */
 .row-details {
   grid-column: 1 / -1;
@@ -1337,6 +1353,15 @@ body:has(.panel[open]) {
   gap: 2rem 3rem;
   align-items: start;
   padding-bottom: var(--section-gap);
+}
+
+/* Tablets and small laptops: the heading's column would be too narrow (four lines), so the
+   heading, links and form stack, as on phones. Below 1250px its column is under 410px, the
+   width of "to automate?". */
+@media (max-width: 1250px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
 }
 
 .contact .button-row {
