@@ -1,4 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
+import { effects } from "../effects/settings";
+import LocalTime from "./LocalTime";
 
 // The first screen: your photo in the middle, your name across the whole width in front of it.
 // The gold field is drawn by effects/GoldField.jsx, behind the whole page.
@@ -18,7 +20,10 @@ export default function Hero({ profile }) {
       <div className="hero-top">
         <div>
           <p className="headline">{profile.headline}</p>
-          <p className="location">{profile.location}</p>
+          <p className="location">
+            {profile.location}
+            {effects.localTime && <LocalTime zone={profile.timeZone} />}
+          </p>
         </div>
         <div className="button-row">
           <a className="button dark" href="#projects">See my projects</a>

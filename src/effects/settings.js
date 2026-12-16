@@ -17,4 +17,6 @@ export const effects = {
   rowPreview: true, // project screenshot follows the mouse in the project list
   chapters: true, // gold chapter grows in, its words light up, specks rest mid-page
   sendDot: true, // a sent message flies into the inbox as a gold dot
+  scrollStretch: true, // project titles and chapter words lean with your scroll speed
+  localTime: true, // your local time next to the location on the title screen
 };

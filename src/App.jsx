@@ -16,6 +16,7 @@ import MagneticButtons from "./effects/MagneticButtons";
 import PageSlide from "./effects/PageSlide";
 import RowPreview from "./effects/RowPreview";
 import ScrollReveal from "./effects/ScrollReveal";
+import ScrollStretch from "./effects/ScrollStretch";
 import SmoothScroll from "./effects/SmoothScroll";
 import Spine from "./effects/Spine";
 import { effects } from "./effects/settings";
@@ -46,6 +47,7 @@ export default function App() {
       {effects.spine && <Spine />}
       {effects.rowPreview && <RowPreview />}
       {effects.chapters && <Chapters />}
+      {effects.scrollStretch && <ScrollStretch />}
     </>
   );
 }

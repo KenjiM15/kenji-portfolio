@@ -95,7 +95,7 @@ Each is a component in `src/effects/`, switched on or off in `src/effects/settin
 All are off under `prefers-reduced-motion`.
 Immersion plan (2026-12-16, one stage at a time): 1 smooth scrolling (`SmoothScroll.jsx`, Lenis,
 switch `smoothScroll`; `scrollControl.js` pauses it, used by the project panel) · 2 first-visit
-intro (`Intro.jsx` + `introState.js`, once per tab session, skipped for `#section` links; `ScrollReveal` waits for it) · 3 scroll-driven Spotlight run (`HoldToRun.jsx`, switch `scrollRun`: computers only, pins `.run` and plays it by scroll; the button takes over and hands back; the Spotlight card's reveal clears its transform or the pin breaks) · 4 scroll stretch and local time.
+intro (`Intro.jsx` + `introState.js`, once per tab session, skipped for `#section` links; `ScrollReveal` waits for it) · 3 scroll-driven Spotlight run (`HoldToRun.jsx`, switch `scrollRun`: computers only, pins `.run` and plays it by scroll; the button takes over and hands back; the Spotlight card's reveal clears its transform or the pin breaks) · 4 scroll stretch (`ScrollStretch.jsx`, switch `scrollStretch`: project titles and chapter words lean up to 4° with scroll speed) and local time (`components/LocalTime.jsx`, switch `localTime`, zone from `profile.timeZone`).
 Gold field (Stage A of the motion upgrade): one fixed canvas behind the whole page
 (`GoldField.jsx` decides, `GoldParticles.jsx` draws). Layers: backdrop -1, field 0, photo and content 1.
 Phones get fewer specks; under 40 fps it halves the specks and resolution.

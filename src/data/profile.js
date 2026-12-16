@@ -5,6 +5,7 @@ export const profile = {
   fullName: "Keane Andre C. Manlapao",
   headline: "I build automations and web apps for everyday business work",
   location: "Silay City, Philippines",
+  timeZone: "Asia/Manila", // for the local time on the title screen
   resume: "/resume.pdf", // public copy: no phone number or street address
   // Section titles. Statements instead of "About" or "Contact", so the page sounds like you.
   titles: {
