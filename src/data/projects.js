@@ -5,12 +5,16 @@
 // images: paths such as "/projects/wtg-1.png" (blur private data first).
 // cover (optional): the screenshot shown in the project list (next to the mouse on computers; not on phones).
 // word (optional): one word for the big gold line ("Bookings. Alarms. ..."). It opens the project.
+// client (optional): who it was for. Shown only inside the opened project, so the title stays generic.
+// labels (optional): shown instead of the category, e.g. ["Academic", "Game"]. Filters still use category,
+//   and a project also appears under a filter that matches one of its labels.
 export const projects = [
   {
     id: "wtg-booking",
     word: "Bookings",
     independent: true,
-    title: "WTG Bacolod Booking Automation",
+    title: "Condo Booking Automation",
+    client: "Built for WTG Bacolod",
     tagline: "Booking management for a condo rental business",
     year: 2026,
     category: "Automation",
@@ -169,7 +173,8 @@ export const projects = [
     id: "gardenia-inventory",
     word: "Stock counts",
     independent: true,
-    title: "Gardenia Delivery Daily Inventory System",
+    title: "Daily Delivery Inventory System",
+    client: "Prototype for a Gardenia delivery route",
     tagline: "Daily store stock, recorded on a phone",
     status: "Prototype, proposal pending",
     year: 2026,
@@ -229,6 +234,7 @@ export const projects = [
     tagline: "Thesis: speech recognition for English learners' pronunciation",
     year: 2025,
     category: "Academic",
+    labels: ["Academic", "Game", "Thesis"],
     tools: [],
     highlights: [
       "Project manager of a four-member team.",
@@ -244,6 +250,7 @@ export const projects = [
     tagline: "A game for learning basic American Sign Language",
     year: 2025,
     category: "Game",
+    labels: ["Game", "Academic"],
     tools: ["Unity", "C#", "Photoshop", "Canva"],
     highlights: ["Gesture recognition mechanics, progressive difficulty and interactive learning activities."],
     images: [],
@@ -255,6 +262,7 @@ export const projects = [
     tagline: "A 3D first-person game about environmental awareness",
     year: 2024,
     category: "Game",
+    labels: ["Game", "Academic"],
     tools: ["Unity", "C#", "Blender", "Photoshop", "Canva"],
     highlights: ["Built gameplay mechanics, enemy AI, animations and level design."],
     images: [],

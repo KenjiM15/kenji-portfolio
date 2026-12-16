@@ -855,6 +855,14 @@ body:has(.panel[open]) {
   font-size: 1.35rem;
 }
 
+/* Who the project was for: only shown here, never in the list. */
+.panel .client {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
 .panel-columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));

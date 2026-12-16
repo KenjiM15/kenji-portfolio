@@ -4,6 +4,7 @@ import { effects } from "../effects/settings";
 import FlowDiagram from "./FlowDiagram";
 import Gallery from "./Gallery";
 import MiniDemo from "./MiniDemo";
+import ProjectMeta from "./ProjectMeta";
 
 // The shape of the card you clicked, written as "how much to cut off each side" of the screen.
 const cardShape = (card) => {
@@ -85,9 +86,9 @@ export default function ProjectPanel({ project, from, onClose }) {
 
       <h2 id="panel-title">{project.title}</h2>
       <p className="lead">{project.tagline}</p>
-      <p className="meta">
-        {project.category}, {project.year}
-      </p>
+      {/* Who it was for: kept out of the list, so it's a small reveal once the project is open. */}
+      {project.client && <p className="client">{project.client}</p>}
+      <ProjectMeta project={project} />
       {project.status && <p>Status: {project.status}</p>}
 
       <div className="panel-columns">

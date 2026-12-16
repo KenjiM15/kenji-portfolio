@@ -1,3 +1,5 @@
+import ProjectMeta from "./ProjectMeta";
+
 // One project in the list. "onOpen" is a function handed down by the parent.
 // data-cover tells effects/RowPreview.jsx which screenshot to show when you hover over the row.
 export default function ProjectCard({ project, onOpen }) {
@@ -9,9 +11,7 @@ export default function ProjectCard({ project, onOpen }) {
         <h3>{project.title}</h3>
         <p>{project.tagline}</p>
       </div>
-      <p className="meta">
-        {project.category}, {project.year}
-      </p>
+      <ProjectMeta project={project} />
       {/* Independent projects open the panel. The whole row is the button's target (see index.css). */}
       {project.independent ? (
         <button

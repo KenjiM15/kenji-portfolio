@@ -3,7 +3,7 @@
 export const profile = {
   name: "Kenji",
   fullName: "Keane Andre C. Manlapao",
-  headline: "I build automations with Make.com and Google Apps Script",
+  headline: "I build automations and web apps for everyday business work",
   location: "Silay City, Philippines",
   resume: "/resume.pdf", // public copy: no phone number or street address
   // Section titles. Statements instead of "About" or "Contact", so the page sounds like you.

@@ -4,6 +4,7 @@ import { effects } from "../effects/settings";
 import FlowDiagram from "./FlowDiagram";
 import HoldToRun from "./HoldToRun";
 import ProjectCard from "./ProjectCard";
+import ProjectMeta from "./ProjectMeta";
 import ProjectPanel from "./ProjectPanel";
 
 export default function Projects({ items, titles }) {
@@ -17,9 +18,10 @@ export default function Projects({ items, titles }) {
   // Filter buttons build themselves: "All" plus every category. Few choices, quick to pick.
   const tags = ["All", ...new Set(items.map((project) => project.category))];
 
+  // A project shows under its category, and under any of its labels (Finger Quest is a Game and Academic).
   const visible = items.filter(
     (project) =>
-      filter === "All" || project.category === filter,
+      filter === "All" || project.category === filter || project.labels?.includes(filter),
   );
 
   // Filtering changes the page height, so scroll animations must re-measure.
@@ -58,9 +60,7 @@ export default function Projects({ items, titles }) {
               <div>
                 <h3>{project.title}</h3>
                 <p>{project.tagline}</p>
-                <p className="meta">
-                  {project.category}, {project.year}
-                </p>
+                <ProjectMeta project={project} />
               </div>
               <div>
                 <p>{project.highlights[0]}</p>
