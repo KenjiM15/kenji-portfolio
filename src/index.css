@@ -1380,93 +1380,12 @@ html:has(.intro) {
   touch-action: none;
 }
 
-/* The links between the modules: dotted and dim at first; the gold trail is drawn over them
-   as the dot runs (Intro.jsx moves its dash offset from 1 to 0). */
-.intro-links {
+/* The whole picture is drawn on this canvas by effects/introScene.js. */
+.intro-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
-}
-
-.intro-link,
-.intro-trail {
-  fill: none;
-  stroke: var(--gold);
-  stroke-linecap: round;
-}
-
-.intro-link {
-  stroke-width: 4;
-  stroke-dasharray: 0 12; /* round dots */
-  opacity: 0.45;
-}
-
-.intro-trail {
-  stroke-width: 4;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-}
-
-.intro-dot {
-  fill: var(--gold);
-  visibility: hidden;
-}
-
-/* Three round modules in a row, labelled underneath, like a Make scenario. */
-.intro-flow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: min(48rem, 94vw);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  transform: translate(-50%, -50%);
-}
-
-.intro-flow li {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  text-align: center;
-}
-
-.intro-module {
-  width: 4rem;
-  height: 4rem;
-  border: 3px solid var(--gold);
-  border-radius: 50%;
-  background: var(--black);
-}
-
-.intro-label {
-  max-width: 9em;
-  color: var(--text);
-  font-size: 0.95rem;
-  opacity: 0.8;
-}
-
-@media (max-width: 760px) {
-  .intro-module {
-    width: 3rem;
-    height: 3rem;
-  }
-
-  .intro-label {
-    font-size: 0.8rem;
-  }
-}
-
-/* The last module bursting open: a gold circle that grows to cover the screen. */
-.intro-burst {
-  position: absolute;
-  inset: 0;
-  background: var(--gold);
-  visibility: hidden; /* shown by Intro.jsx when the last module bursts */
 }
 
 .intro-skip {
