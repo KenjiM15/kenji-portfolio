@@ -1,0 +1,5 @@
+# Read by Cloudflare Pages (and Netlify) when the site is deployed.
+# Files in /assets/ get a new name whenever their contents change, so a browser can safely keep
+# them for a year. Everything else (the page, photo, resume) is still checked on every visit.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
