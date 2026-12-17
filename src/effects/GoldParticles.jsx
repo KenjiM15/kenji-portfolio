@@ -1,27 +1,41 @@
 import { useEffect, useRef } from "react";
-import * as THREE from "three";
 
 // Things you can play with.
-const COUNT_DESKTOP = 900; // specks on computers
+const COUNT_DESKTOP = 450; // specks on computers
 const COUNT_PHONE = 350; // specks on touch screens
 const MOUSE_REACH = 180; // pixels around the mouse where specks gather
-const GOLD = new THREE.Color("#ffc53d");
+const GOLD = [255, 197, 61]; // #ffc53d
+const LEVELS = 32; // how many brightnesses the twinkle steps through
+const FOV = Math.tan((50 * Math.PI) / 360); // the "lens": near specks look bigger, far ones smaller
 
-// A soft round dot, drawn once and used for every speck.
-function makeDot() {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 64;
-  const pen = canvas.getContext("2d");
-  const glow = pen.createRadialGradient(32, 32, 0, 32, 32, 32);
-  glow.addColorStop(0, "rgba(255,255,255,1)");
-  glow.addColorStop(0.35, "rgba(255,255,255,0.8)");
-  glow.addColorStop(1, "rgba(255,255,255,0)");
-  pen.fillStyle = glow;
-  pen.fillRect(0, 0, 64, 64);
-  return new THREE.CanvasTexture(canvas);
+// Screens store colour on a curve. Dimming is done on real light amounts, then put back on the curve.
+const toLight = (v) =>
+  v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+const toScreen = (v) =>
+  v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
+
+// Soft round dots, drawn once: one picture for each brightness.
+function makeDots() {
+  return Array.from({ length: LEVELS }, (_, level) => {
+    const bright = 0.35 + (0.65 * level) / (LEVELS - 1);
+    const rgb = GOLD.map((c) =>
+      Math.round(toScreen(toLight(c / 255) * bright) * 255),
+    ).join(",");
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 64;
+    const pen = canvas.getContext("2d");
+    const glow = pen.createRadialGradient(32, 32, 0, 32, 32, 32);
+    glow.addColorStop(0, `rgba(${rgb},1)`);
+    glow.addColorStop(0.35, `rgba(${rgb},0.8)`);
+    glow.addColorStop(1, `rgba(${rgb},0)`);
+    pen.fillStyle = glow;
+    pen.fillRect(0, 0, 64, 64);
+    return canvas;
+  });
 }
 
 // One fixed canvas behind the whole page. The sections scroll over it.
+// Drawn with the browser's own 2D canvas: no 3D library to download.
 export default function GoldParticles() {
   const holder = useRef(null);
 
@@ -30,18 +44,12 @@ export default function GoldParticles() {
     const touch = window.matchMedia("(pointer: coarse)").matches;
     const count = touch ? COUNT_PHONE : COUNT_DESKTOP;
 
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ alpha: true }); // alpha: see-through background
-    } catch {
-      return; // no 3D support: the page works without the field
-    }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, touch ? 1.75 : 2));
-    box.appendChild(renderer.domElement);
-
-    // The three things every three.js picture needs: a scene, a camera, a renderer.
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, 1, 1, 5000);
+    const canvas = document.createElement("canvas");
+    const pen = canvas.getContext("2d");
+    if (!pen) return; // no canvas support: the page works without the field
+    box.appendChild(canvas);
+    let pixelRatio = Math.min(window.devicePixelRatio, touch ? 1.75 : 2);
+    let shown = count;
 
     // Each speck: a place (0 to 1 across and down), a depth, a speed and a twinkle.
     const specks = Array.from({ length: count }, () => {
@@ -58,32 +66,18 @@ export default function GoldParticles() {
       };
     });
 
-    const positions = new Float32Array(count * 3); // x, y, z for every speck
-    const colors = new Float32Array(count * 3); // r, g, b: dimmer gold = fainter speck
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    const dot = makeDot();
-    const material = new THREE.PointsMaterial({
-      size: touch ? 9 : 11,
-      map: dot,
-      vertexColors: true,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending, // light adds to light, so specks glint
-    });
-    scene.add(new THREE.Points(geometry, material));
+    const dots = makeDots();
+    const size = touch ? 9 : 11;
 
     let width = 0;
     let height = 0;
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      renderer.setSize(width, height);
-      camera.aspect = width / height;
-      // At this distance, 1 unit in the scene equals 1 pixel on screen.
-      camera.position.z = height / 2 / Math.tan((camera.fov * Math.PI) / 360);
-      camera.updateProjectionMatrix();
+      canvas.width = Math.floor(width * pixelRatio);
+      canvas.height = Math.floor(height * pixelRatio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
     };
 
     const mouse = { x: -9999, y: -9999 };
@@ -104,14 +98,16 @@ export default function GoldParticles() {
       if (checked || now - started < 2000) return;
       checked = true;
       if ((frames * 1000) / (now - started) < 40) {
-        renderer.setPixelRatio(1);
+        pixelRatio = 1;
         resize();
-        geometry.setDrawRange(0, Math.floor(count / 2)); // draw only half the specks
+        shown = Math.floor(count / 2); // draw only half the specks
       }
     };
 
     // Runs about 60 times a second: move every speck, then draw.
+    let next = 0;
     const draw = (now) => {
+      next = requestAnimationFrame(draw); // the browser pauses this when the tab is hidden
       // Resting (effects/Chapters.jsx hides the field): skip the work, and measure speed afresh later.
       if (box.classList.contains("resting")) {
         if (!checked) {
@@ -124,13 +120,20 @@ export default function GoldParticles() {
       const scroll = window.scrollY;
       const time = now / 1000;
 
+      pen.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      pen.clearRect(0, 0, width, height);
+      pen.globalCompositeOperation = "lighter"; // light adds to light, so specks glint
+      const distanceToScreen = height / 2 / FOV;
+
       specks.forEach((speck, i) => {
         speck.y -= speck.rise;
         if (speck.y < 0) speck.y += 1;
 
         let x = speck.x * width;
         // Scrolling slides each speck up by its own amount, wrapping round the screen.
-        let y = (((speck.y * height - scroll * speck.parallax) % height) + height) % height;
+        let y =
+          (((speck.y * height - scroll * speck.parallax) % height) + height) %
+          height;
 
         // Gather and swirl around the mouse.
         const dx = mouse.x - x;
@@ -149,23 +152,18 @@ export default function GoldParticles() {
         x += speck.pushX;
         y += speck.pushY;
 
-        // three.js counts from the centre, with y pointing up. Correct for depth so each
-        // speck lands exactly where we placed it.
-        const depth = (camera.position.z - speck.z) / camera.position.z;
-        positions[i * 3] = (x - width / 2) * depth;
-        positions[i * 3 + 1] = (height / 2 - y) * depth;
-        positions[i * 3 + 2] = speck.z;
-
         // Twinkle: brightness rises and falls on its own rhythm.
-        const glow = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * 1.6 + speck.twinkle));
-        colors[i * 3] = GOLD.r * glow;
-        colors[i * 3 + 1] = GOLD.g * glow;
-        colors[i * 3 + 2] = GOLD.b * glow;
+        if (i >= shown) return;
+        const bright = 0.5 + 0.5 * Math.sin(time * 1.6 + speck.twinkle);
+        const across = (size * height) / 2 / (distanceToScreen - speck.z);
+        pen.drawImage(
+          dots[Math.round(bright * (LEVELS - 1))],
+          x - across / 2,
+          y - across / 2,
+          across,
+          across,
+        );
       });
-
-      geometry.attributes.position.needsUpdate = true;
-      geometry.attributes.color.needsUpdate = true;
-      renderer.render(scene, camera);
     };
 
     resize();
@@ -173,19 +171,15 @@ export default function GoldParticles() {
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove);
     document.addEventListener("pointerleave", onLeave);
-    renderer.setAnimationLoop(draw); // pauses on its own when the tab is hidden
+    next = requestAnimationFrame(draw);
 
     // Cleanup: stop everything and give the memory back.
     return () => {
-      renderer.setAnimationLoop(null);
+      cancelAnimationFrame(next);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
-      geometry.dispose();
-      material.dispose();
-      dot.dispose();
-      renderer.dispose();
-      renderer.domElement.remove();
+      canvas.remove();
     };
   }, []);
 

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 
-// lazy: the particle code (and three.js) is downloaded only if it gets drawn.
+// lazy: the particle code is downloaded only if it gets drawn.
 const GoldParticles = lazy(() => import("./GoldParticles"));
 
 // Decides whether this visitor gets the gold field: not if they asked for reduced

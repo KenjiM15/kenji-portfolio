@@ -23,8 +23,8 @@ real screenshots, distinctive design. Avoid generic gradients, stock card grids,
   - Prom e-ticket pieces: status unconfirmed. Ask.
 
 ## Stack
-React + Vite · GSAP + ScrollTrigger · three.js (hero only, lazy, with static fallback for
-`prefers-reduced-motion` and mobile/low-power) · Formspree (contact) · Git + GitHub · Netlify.
+React + Vite · GSAP + ScrollTrigger · 2D canvas gold specks (lazy, off for
+fewer on phones, off for `prefers-reduced-motion` and very weak devices) · Formspree (contact) · Git + GitHub · Netlify.
 
 ## Structure
 - `src/data/`: `projects.js`, `timeline.js`, `profile.js` (all content lives here)
