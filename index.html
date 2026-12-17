@@ -9,9 +9,10 @@
          Keep this path the same as `photo` in src/data/profile.js. -->
     <link rel="preload" as="image" href="/photo.webp" fetchpriority="high" />
     <meta name="description" content="Portfolio of Keane Andre (Kenji) Manlapao, a Computer Science graduate who builds automations and web apps for everyday business work." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet" />
+    <!-- The two fonts for English text, fetched early so headings don't change shape after they appear.
+         The files and their rules: src/assets/fonts and src/fonts.css. -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/bricolage-grotesque-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/instrument-sans-latin.woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
