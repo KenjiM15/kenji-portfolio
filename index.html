@@ -5,6 +5,9 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kenji | Portfolio</title>
+    <!-- Fetch the title photo right away, without waiting for the JavaScript that shows it.
+         Keep this path the same as `photo` in src/data/profile.js. -->
+    <link rel="preload" as="image" href="/photo.webp" fetchpriority="high" />
     <meta name="description" content="Portfolio of Keane Andre (Kenji) Manlapao, a Computer Science graduate who builds automations and web apps for everyday business work." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
